@@ -2,6 +2,10 @@
 
 Challenge archive exported from the Sherlock'd CTF platform.
 
+Additional resources:
+
+- [CHALLENGE_AUDIT.md](CHALLENGE_AUDIT.md) — which challenges have source files, which need a live website/service, and included recreations.
+
 - **Categories:** 11
 - **Challenges:** 42
 - **Challenge files:** 36 (124.8 MB)
