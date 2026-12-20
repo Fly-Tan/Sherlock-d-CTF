@@ -5,6 +5,7 @@ Challenge archive exported from the Sherlock'd CTF platform.
 Additional resources:
 
 - [CHALLENGE_AUDIT.md](CHALLENGE_AUDIT.md) — which challenges have source files, which need a live website/service, and included recreations.
+- [RECREATIONS.md](RECREATIONS.md) — index of all local web-instance recreations with run commands and solve hints.
 
 - **Categories:** 11
 - **Challenges:** 42
