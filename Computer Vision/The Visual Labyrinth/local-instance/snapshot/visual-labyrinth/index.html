@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Visual Labyrinth</title>
+  <style>
+    :root { color-scheme: dark; font: 1rem/1.6 ui-monospace, Consolas, monospace; }
+    body { margin: 0; background: #171410; color: #f1e6cf; }
+    main { max-width: 45rem; margin: 0 auto; padding: 3rem 1.15rem; }
+    h1, h2 { color: #f2cb83; line-height: 1.2; }
+    h1 { margin-top: 0; font: bold clamp(2rem, 7vw, 3.25rem)/1.12 Georgia, serif; }
+    section { background: #231e17; border: 1px solid #75613f; padding: 1.1rem 1.2rem; }
+    h2 { margin-top: 0; }
+    a, summary { color: #f4d18c; text-underline-offset: .17em; }
+    summary { cursor: pointer; }
+    label { display: block; margin-bottom: .4rem; }
+    input, button { box-sizing: border-box; font: inherit; padding: .55rem .75rem; border: 1px solid #8c7754; }
+    input { width: 100%; background: #191610; color: #fff4de; }
+    button { margin-top: .8rem; color: #21190c; background: #f2cb83; cursor: pointer; }
+    :focus-visible { outline: 2px solid #f7d594; outline-offset: 3px; }
+    .feedback { padding: .6rem .8rem; border-left: 3px solid #d5b277; background: #31291e; }
+    details { margin-top: 1.35rem; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>The Visual Labyrinth</h1>
+  <p>Moriarty's vault hides its evidence in images. Recover the gateway key, then assemble the answer concealed in the evidence archive.</p>
+  
+  
+    <form method="post" action="/visual-labyrinth/">
+      <input type="hidden" name="action" value="start">
+      <button>Start session</button>
+    </form>
+  
+</main>
+</body>
+</html>

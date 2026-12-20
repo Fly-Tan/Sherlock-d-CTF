@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inthegram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ig-app">
+
+    <!-- ===================== LEFT SIDEBAR ===================== -->
+    <nav class="ig-nav" id="igNav">
+      <div class="ig-nav-inner">
+        <a href="#" class="ig-logo-link">
+          <svg class="ig-logo-icon" aria-label="Instagram" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span class="ig-logo-text">Inthegram</span>
+        </a>
+
+        <ul class="ig-menu">
+          <li class="ig-menu-item active" id="navHome">
+            <a href="#">
+              <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M9.005 16.545a2.997 2.997 0 0 1 2.997-2.997A2.997 2.997 0 0 1 15 16.545V22h7V11.543L12 2 2 11.543V22h7.005Z"/></svg>
+              <span>Home</span>
+            </a>
+          </li>
+          <li class="ig-menu-item" id="navSearch">
+            <a href="#">
+              <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span>Search</span>
+            </a>
+          </li>
+          <li class="ig-menu-item" id="navExplore">
+            <a href="#">
+              <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span>Explore</span>
+            </a>
+          </li>
+          <li class="ig-menu-item" id="navReels">
+            <a href="#">
+              <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M9 3H5.5A2.5 2.5 0 0 0 3 5.5V9h6V3Zm6 0h-4.5v6H21V5.5A2.5 2.5 0 0 0 18.5 3H15Zm6 9h-6v6h2.5A2.5 2.5 0 0 0 21 15.5V12Zm-9 6V12H3v3.5A2.5 2.5 0 0 0 5.5 18H9v.001Z"/></svg>
+              <span>Reels</span>
+            </a>
+          </li>
+          <li class="ig-menu-item" id="navMessages">
+            <a href="#">
+              <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>Messages</span>
+            </a>
+          </li>
+          <li class="ig-menu-item" id="navNotifications">
+            <a href="#">
+              <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span>Notifications</span>
+            </a>
+          </li>
+          <li class="ig-menu-item" id="navCreate">
+            <a href="#">
+              <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              <span>Create</span>
+            </a>
+          </li>
+          <li class="ig-menu-item profile-item" id="navProfile">
+            <a href="#">
+              <div class="nav-avatar-wrap">
+                
+                <div class="nav-avatar-fallback" style="display:flex;">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                </div>
+              </div>
+              <span>Profile</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="ig-nav-footer">
+          <a href="#" class="ig-menu-item">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span>More</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- CENTER WRAPPER (feed + right panel) -->
+    <div class="ig-center-wrapper">
+
+    <!-- ===================== MAIN FEED ===================== -->
+    <main class="ig-feed-area">
+
+      <!-- STORIES BAR -->
+      <div class="ig-stories-bar">
+        <div class="story-bubble">
+          <div class="story-ring-wrap new-story">
+            <div class="story-avatar-inner">
+              <img src="assets/julian_avatar.jpg" alt="Your story" onerror="this.parentElement.classList.add('fallback')">
+              <div class="add-story-btn">+</div>
+            </div>
+          </div>
+          <span class="story-name">Your story</span>
+        </div>
+        <div class="story-bubble" onclick="openStory('marlowe')">
+          <div class="story-ring-wrap has-story">
+            <div class="story-avatar-inner">
+              <img src="assets/marlowe_avatar.jpg" alt="marlowe_curates">
+            </div>
+          </div>
+          <span class="story-name">marlowe_cu...</span>
+        </div>
+        <div class="story-bubble" onclick="openStory('julian')">
+          <div class="story-ring-wrap has-story">
+            <div class="story-avatar-inner">
+              <img src="assets/julian_avatar.jpg" alt="julian_runs">
+            </div>
+          </div>
+          <span class="story-name">julian_runs</span>
+        </div>
+        <div class="story-bubble" onclick="openStory('maya')">
+          <div class="story-ring-wrap has-story">
+            <div class="story-avatar-inner">
+              <img src="assets/maya_avatar.jpg" alt="maya_lens_heritage">
+            </div>
+          </div>
+          <span class="story-name">maya_lens_...</span>
+        </div>
+        <div class="story-bubble">
+          <div class="story-ring-wrap has-story seen">
+            <div class="story-avatar-inner">
+              <img src="assets/maya_avatar.jpg" alt="priya_captures" style="filter:brightness(0.85) saturate(0.6)">
+            </div>
+          </div>
+          <span class="story-name">priya_captu...</span>
+        </div>
+        <div class="story-bubble">
+          <div class="story-ring-wrap has-story seen">
+            <div class="story-avatar-inner">
+              <img src="assets/julian_avatar.jpg" alt="runnersnag" style="filter:brightness(0.85) saturate(0.6)">
+            </div>
+          </div>
+          <span class="story-name">runnersnag</span>
+        </div>
+      </div>
+
+      <hr class="stories-divider">
+
+      <!-- =========== POST 1: MARLOWE =========== -->
+      <article class="ig-post" id="postMarlowe">
+        <div class="post-header">
+          <div class="post-author">
+            <div class="post-avatar-ring">
+              <img src="assets/marlowe_avatar.jpg" alt="marlowe_curates" class="post-avatar" />
+            </div>
+            <div class="post-author-info">
+              <div class="post-author-top">
+                <a href="#" class="post-username">marlowe_curates</a>
+                <span class="dot-sep">•</span>
+                <a href="#" class="follow-link">Follow</a>
+              </div>
+              <span class="post-location">Barangaroo Reserve, Sydney NSW, Australia</span>
+            </div>
+          </div>
+          <button class="post-more-btn" onclick="openMoreMenu('marlowe')">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+          </button>
+        </div>
+
+        <div class="post-image-wrap" id="marlowe-img-wrap">
+          <img src="assets/marlowe_post.jpg" alt="marlowe_curates post" class="post-img" id="marlowe-img" ondblclick="triggerLike('marlowe')" />
+          <div class="like-anim" id="like-anim-marlowe">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+        </div>
+
+        <div class="post-actions">
+          <div class="actions-left">
+            <button class="action-btn like-btn" id="like-btn-marlowe" onclick="toggleLike('marlowe')" title="Like">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <button class="action-btn" onclick="focusComment('marlowe-comment-input')" title="Comment">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button class="action-btn" title="Share">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+          <button class="action-btn save-btn" title="Save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 21 12 16 5 21 5 3 19 3 19 21"/></svg>
+          </button>
+        </div>
+
+        <div class="post-body">
+          <div class="post-likes" id="likes-marlowe">1,284 likes</div>
+
+          <div class="post-caption">
+            <a href="#" class="post-username">marlowe_curates</a>
+            <span> Quick coffee &amp; catching up on global bids from the rooftop overlooking the Harbour. Sunshine doing absolute wonders for productivity today ☕☀️🇦🇺</span>
+            <span class="caption-hashtags"> #SydneyVibes #TheRocks #HarbourBridge #NomadLife #GlobalArtMarket</span>
+          </div>
+
+          <div class="post-comments-section">
+            <a href="#" class="view-all-comments">View all 42 comments</a>
+            <div class="comment-preview">
+              <a href="#" class="commenter">elena_art_vault</a>
+              <span> Looking so bright and clear down under! Hope you're tuning into the Bengaluru sale? 😍</span>
+            </div>
+            <div class="comment-preview">
+              <a href="#" class="commenter">marlowe_curates</a>
+              <span> @elena_art_vault Of course! Tracking the catalog right now while soaking up this sunny afternoon ☀️</span>
+            </div>
+          </div>
+
+          <time class="post-timestamp ts-toggle" data-full="September 22, 2026 · 2:47 PM" data-short="SEPTEMBER 22">SEPTEMBER 22</time>
+        </div>
+
+        <div class="post-comment-bar">
+          <div class="comment-emoji-row">
+            <button class="emoji-quick">😊</button>
+            <button class="emoji-quick">🙌</button>
+            <button class="emoji-quick">🔥</button>
+            <button class="emoji-quick">👏</button>
+            <button class="emoji-quick">😢</button>
+          </div>
+          <input type="text" id="marlowe-comment-input" class="comment-input" placeholder="Add a comment…" />
+          <button class="post-comment-btn">Post</button>
+        </div>
+      </article>
+
+      <!-- =========== POST 2: JULIAN =========== -->
+      <article class="ig-post" id="postJulian">
+        <div class="post-header">
+          <div class="post-author">
+            <div class="post-avatar-ring">
+              <img src="assets/julian_avatar.jpg" alt="julian_runs" class="post-avatar" />
+            </div>
+            <div class="post-author-info">
+              <div class="post-author-top">
+                <a href="#" class="post-username">julian_runs</a>
+                <span class="dot-sep">•</span>
+                <a href="#" class="follow-link">Follow</a>
+              </div>
+              <span class="post-location">Bengaluru, Karnataka</span>
+            </div>
+          </div>
+          <button class="post-more-btn" onclick="openMoreMenu('julian')">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+          </button>
+        </div>
+
+        <div class="post-image-wrap" id="julian-img-wrap">
+          <img src="assets/julian_post.jpg" alt="julian_runs post" class="post-img" id="julian-img" ondblclick="triggerLike('julian')" />
+          <div class="like-anim" id="like-anim-julian">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+        </div>
+
+        <div class="post-actions">
+          <div class="actions-left">
+            <button class="action-btn like-btn" id="like-btn-julian" onclick="toggleLike('julian')" title="Like">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <button class="action-btn" onclick="focusComment('julian-comment-input')" title="Comment">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button class="action-btn" title="Share">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+          <button class="action-btn save-btn" title="Save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 21 12 16 5 21 5 3 19 3 19 21"/></svg>
+          </button>
+        </div>
+
+        <div class="post-body">
+          <div class="post-likes" id="likes-julian">842 likes</div>
+
+          <div class="post-caption">
+            <a href="#" class="post-username">julian_runs</a>
+            <span> Crushed the midday tempo block! Pushed through the split right under that metro station. Legs feeling electric today 💪🏃💨</span>
+            <span class="caption-hashtags"> #BengaluruRunners #RunningLife #NammaMetro #CardioGrind #TempoTuesday</span>
+          </div>
+
+          <!-- Strava activity card -->
+          <div class="strava-card">
+            <div class="strava-header">
+              <svg class="strava-logo" viewBox="0 0 24 24" fill="#FC4C02"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
+              <div class="strava-activity-info">
+                <span class="strava-type">Morning Run</span>
+                <span class="strava-date">22 Sep 2026</span>
+              </div>
+            </div>
+            <div class="strava-stats">
+              <div class="strava-stat"><span class="stat-val">10.4</span><span class="stat-label">km</span></div>
+              <div class="strava-stat"><span class="stat-val">5:12</span><span class="stat-label">/km pace</span></div>
+              <div class="strava-stat"><span class="stat-val">54:04</span><span class="stat-label">elapsed</span></div>
+            </div>
+          </div>
+
+          <div class="post-comments-section">
+            <a href="#" class="view-all-comments">View all 19 comments</a>
+            <div class="comment-preview">
+              <a href="#" class="commenter">karthik_marathon</a>
+              <span> Running in this heat at lunchtime?! You're absolutely built different haha 😂🔥</span>
+            </div>
+            <div class="comment-preview">
+              <a href="#" class="commenter">julian_runs</a>
+              <span> @karthik_marathon Started from the Domlur side today, nearly wrapped the block now! Hydration is everything 💧</span>
+            </div>
+          </div>
+
+          <time class="post-timestamp ts-toggle" data-full="September 22, 2026 · 2:32 PM" data-short="SEPTEMBER 22">SEPTEMBER 22</time>
+        </div>
+
+        <div class="post-comment-bar">
+          <div class="comment-emoji-row">
+            <button class="emoji-quick">😊</button>
+            <button class="emoji-quick">🙌</button>
+            <button class="emoji-quick">🔥</button>
+            <button class="emoji-quick">👏</button>
+            <button class="emoji-quick">💪</button>
+          </div>
+          <input type="text" id="julian-comment-input" class="comment-input" placeholder="Add a comment…" />
+          <button class="post-comment-btn">Post</button>
+        </div>
+      </article>
+
+      <!-- =========== POST 3: MAYA =========== -->
+      <article class="ig-post" id="postMaya">
+        <div class="post-header">
+          <div class="post-author">
+            <div class="post-avatar-ring">
+              <img src="assets/maya_avatar.jpg" alt="maya_lens_heritage" class="post-avatar" />
+            </div>
+            <div class="post-author-info">
+              <div class="post-author-top">
+                <a href="#" class="post-username">maya_lens_heritage</a>
+                <span class="dot-sep">•</span>
+                <a href="#" class="follow-link">Follow</a>
+              </div>
+              <span class="post-location">Bangalore Palace Grounds, Bengaluru</span>
+            </div>
+          </div>
+          <button class="post-more-btn" onclick="openMoreMenu('maya')">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+          </button>
+        </div>
+
+        <div class="post-image-wrap" id="maya-img-wrap">
+          <img src="assets/maya_post.jpg" alt="maya_lens_heritage post" class="post-img" id="maya-img" ondblclick="triggerLike('maya')" />
+          <div class="like-anim" id="like-anim-maya">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+        </div>
+
+        <div class="post-actions">
+          <div class="actions-left">
+            <button class="action-btn like-btn" id="like-btn-maya" onclick="toggleLike('maya')" title="Like">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <button class="action-btn" onclick="focusComment('maya-comment-input')" title="Comment">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button class="action-btn" title="Share">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+          <button class="action-btn save-btn" title="Save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 21 12 16 5 21 5 3 19 3 19 21"/></svg>
+          </button>
+        </div>
+
+        <div class="post-body">
+          <div class="post-likes" id="likes-maya">2,150 likes</div>
+
+          <div class="post-caption">
+            <a href="#" class="post-username">maya_lens_heritage</a>
+            <span> The Tudor revival battlements never fail to inspire. Mid-afternoon sun carving sharp lines along the south lawn parapets. Capturing shadows before heading south 🏰✨</span>
+            <span class="caption-hashtags"> #BangalorePalace #HeritagePhotography #ArchitectureLovers #KarnatakaTourism</span>
+          </div>
+
+          <div class="post-comments-section">
+            <a href="#" class="view-all-comments">View all 58 comments</a>
+            <div class="comment-preview">
+              <a href="#" class="commenter">arch_digest_india</a>
+              <span> Incredible light! Look at those clean shadows across the lawn 📸</span>
+            </div>
+            <div class="comment-preview">
+              <a href="#" class="commenter">heritage_india</a>
+              <span> Stunning as always Maya! What time of day did you take this?</span>
+            </div>
+          </div>
+
+          <time class="post-timestamp ts-toggle" data-full="September 22, 2026 · 2:28 PM" data-short="SEPTEMBER 22">SEPTEMBER 22</time>
+        </div>
+
+        <div class="post-comment-bar">
+          <div class="comment-emoji-row">
+            <button class="emoji-quick">😊</button>
+            <button class="emoji-quick">🙌</button>
+            <button class="emoji-quick">🔥</button>
+            <button class="emoji-quick">👏</button>
+            <button class="emoji-quick">😍</button>
+          </div>
+          <input type="text" id="maya-comment-input" class="comment-input" placeholder="Add a comment…" />
+          <button class="post-comment-btn">Post</button>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- ===================== RIGHT SIDEBAR ===================== -->
+    <aside class="ig-right-panel">
+      <div class="right-account-row">
+        <div class="right-account">
+          <img src="assets/julian_avatar.jpg" alt="you" class="right-avatar" />
+          <div class="right-account-info">
+            <a href="#" class="right-username">j.vance_</a>
+            <span class="right-name">Julian Vance</span>
+          </div>
+        </div>
+        <a href="#" class="switch-link">Switch</a>
+      </div>
+
+      <div class="suggestions-header">
+        <span class="suggestions-title">Suggestions For You</span>
+        <a href="#" class="see-all-link">See All</a>
+      </div>
+
+      <div class="suggestion-list">
+        <div class="suggestion-item">
+          <img src="assets/marlowe_avatar.jpg" alt="marlowe_curates" class="sug-avatar" />
+          <div class="sug-info">
+            <a href="#" class="sug-username">marlowe_curates</a>
+            <span class="sug-sub">Followed by art.circle + 3 more</span>
+          </div>
+          <button class="sug-follow-btn">Follow</button>
+        </div>
+        <div class="suggestion-item">
+          <img src="assets/maya_avatar.jpg" alt="maya_lens_heritage" class="sug-avatar" />
+          <div class="sug-info">
+            <a href="#" class="sug-username">maya_lens_heritage</a>
+            <span class="sug-sub">Follows you</span>
+          </div>
+          <button class="sug-follow-btn">Follow</button>
+        </div>
+        <div class="suggestion-item">
+          <img src="assets/julian_avatar.jpg" alt="karthik_marathon" class="sug-avatar" style="filter:hue-rotate(180deg) saturate(1.2)"/>
+          <div class="sug-info">
+            <a href="#" class="sug-username">karthik_marathon</a>
+            <span class="sug-sub">Suggested for you</span>
+          </div>
+          <button class="sug-follow-btn">Follow</button>
+        </div>
+        <div class="suggestion-item">
+          <img src="assets/maya_avatar.jpg" alt="arch_digest_india" class="sug-avatar" style="filter:hue-rotate(90deg) saturate(0.8)"/>
+          <div class="sug-info">
+            <a href="#" class="sug-username">arch_digest_india</a>
+            <span class="sug-sub">Suggested for you</span>
+          </div>
+          <button class="sug-follow-btn">Follow</button>
+        </div>
+        <div class="suggestion-item">
+          <img src="assets/marlowe_avatar.jpg" alt="elena_art_vault" class="sug-avatar" style="filter:hue-rotate(270deg) saturate(0.7)"/>
+          <div class="sug-info">
+            <a href="#" class="sug-username">elena_art_vault</a>
+            <span class="sug-sub">Follows you</span>
+          </div>
+          <button class="sug-follow-btn">Follow</button>
+        </div>
+      </div>
+
+      <div class="right-footer">
+        <div class="footer-links">
+          <a href="#">About</a><a href="#">Help</a><a href="#">Press</a><a href="#">API</a>
+          <a href="#">Jobs</a><a href="#">Privacy</a><a href="#">Terms</a>
+          <a href="#">Locations</a><a href="#">Language</a>
+        </div>
+        <p class="footer-copy">© 2026 INTHEGRAM FROM META</p>
+      </div>
+    </aside>
+  </div><!-- end ig-center-wrapper -->
+
+  </div><!-- end ig-app (outer) -->
+
+  <!-- ===== MORE OPTIONS SHEET ===== -->
+  <div class="bottom-sheet-overlay" id="moreMenuOverlay" onclick="closeMoreMenu()">
+    <div class="bottom-sheet" id="moreMenuSheet" onclick="event.stopPropagation()">
+      <button class="sheet-btn danger">Report</button>
+      <button class="sheet-btn danger">Unfollow</button>
+      <button class="sheet-btn">Add to favourites</button>
+      <button class="sheet-btn">Go to post</button>
+      <button class="sheet-btn">Share to...</button>
+      <button class="sheet-btn">Copy link</button>
+      <button class="sheet-btn" onclick="closeMoreMenu()">Cancel</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

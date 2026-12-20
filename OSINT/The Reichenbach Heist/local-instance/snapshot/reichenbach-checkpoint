@@ -1,0 +1,20 @@
+
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reichenbach case checkpoint</title>
+<style>
+body { color: #231e18; background: #f7f3ea; max-width: 30rem;
+       margin: 3rem auto; padding: 0 1.25rem; font: 1rem/1.6 Georgia, serif; }
+h1 { line-height: 1.15; } label { display: block; margin-top: 1rem; }
+input, button { font: inherit; padding: .4rem .6rem; }
+button { display: block; margin-top: 1rem; cursor: pointer; }
+</style>
+<main><h1>Reichenbach case checkpoint</h1>
+<p role="status">Enter the hour from Exhibit A and the surname supported by the alibis.</p>
+<form action="/reichenbach-checkpoint" method="post">
+<label for="hour">UTC hour</label>
+<input id="hour" name="hour" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" required>
+<label for="surname">Suspect's surname</label>
+<input id="surname" name="surname" maxlength="32" required>
+<button>Check evidence</button>
+</form></main></html>

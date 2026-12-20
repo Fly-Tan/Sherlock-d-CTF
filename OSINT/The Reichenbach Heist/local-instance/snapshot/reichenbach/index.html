@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Reichenbach Heist</title>
+<style>
+body { margin: 0; background: #191510; color: #f3e8d1; font: 1.06rem/1.65 Georgia, serif; }
+main { max-width: 47rem; margin: auto; padding: 2.5rem 1.2rem 4rem; }
+h1, h2 { line-height: 1.18; }
+h1 { color: #f3d490; font-size: clamp(2.15rem, 7vw, 3.55rem); margin: 0 0 .65em; }
+h2 { margin-top: 1.65em; }
+a { color: #f0cd84; text-underline-offset: .16em; }
+a:focus-visible { outline: 2px solid #f0cd84; outline-offset: 3px; }
+img { width: 100%; height: auto; display: block; border: 1px solid #8b7651; }
+figure { margin: 1rem 0; }
+figcaption { margin-top: .35rem; }
+dl { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: .35rem 1rem; }
+dt { font-weight: bold; }
+dd { margin: 0; }
+code { overflow-wrap: anywhere; }
+</style>
+<main>
+<h1>The Reichenbach Heist</h1>
+<p>A Stradivarius vanished from the Lalbagh Glass House before it could go to auction. Lestrade has a perimeter camera frame and three suspects who say they were elsewhere.</p>
+
+<h2>Exhibit A</h2>
+<p>The camera captured this frame when the silent alarm was triggered. Use the forensic measurements to find the closest whole UTC hour.</p>
+<figure>
+<img src="exhibit_A_perimeter_cam.jpg" alt="Perimeter camera frame of the Lalbagh Glass House" width="4277" height="2835">
+<figcaption><a href="exhibit_A_perimeter_cam.jpg" download>Download the original photograph</a></figcaption>
+</figure>
+<dl>
+<dt>Location</dt><dd>12.9502° N, 77.5846° E</dd>
+<dt>Date</dt><dd>22 September 2026</dd>
+<dt>Ridge mast height</dt><dd>8.5 metres</dd>
+<dt>Ground shadow</dt><dd>6.3 metres</dd>
+<dt>Shadow bearing</dt><dd>72° clockwise from north, measured from the mast base to the tip</dd>
+</dl>
+
+<h2>The alibis</h2>
+<p>Three suspects posted around the theft window. Compare the scenery and daylight in each post with the local time at the location shown.</p>
+<p><a href="social-archive/index.html">Open the suspect feed</a> · <a href="/reichenbach-checkpoint">Check the UTC hour and surname</a></p>
+
+<h2>The final flag</h2>
+<p>Use the words from the dispatch, the surname, and the two-digit UTC hour, in that order.</p>
+<p><code>sherlockd{decoded_phrase_surname_utc_hour}gdg</code></p>
+<p>Use lowercase and separate words with underscores. In the phrase and surname use a → 4, e → 3, i → 1, and o → 0.</p>
+</main></html>
