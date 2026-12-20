@@ -49,25 +49,31 @@ These are research puzzles with no downloadable file and no dedicated challenge 
 
 These need a running web application. Reachability at audit time (2026-12-20):
 
-| Challenge | URL | Status |
-|---|---|---|
-| Computer Vision/The Visual Labyrinth | `sherlockd.gdgrvce.club/visual-labyrinth/` | ✅ 200 |
-| OSINT/The Reichenbach Heist | `sherlockd.gdgrvce.club/reichenbach/` | ✅ 200 |
-| Miscellaneous/The Resurfaced Case | `scotland-yard-ctf.vercel.app` | ✅ 200 — **offline recreation included** |
-| Web/The Ledger of Unsent Invoices | `claims.gdgrvce.club` | ✅ 200 |
-| Web/The Napoleon of Crime | `dossier.gdgrvce.club` | ✅ 200 |
-| Web/The Game is A Foot ! | `sherlock.tailca47fa.ts.net:8443/game/` | ❌ 502 |
-| Web/Case of the Vanishing Client | `sherlock.tailca47fa.ts.net:8443/vanishing/` | ❌ 502 |
-| Web/The Adventure of the Three Desks | `sherlock.tailca47fa.ts.net:8443/` | ❌ 502 |
-| Web/The Adventure of the Crooked Clock-Marks | `sherlock.tailca47fa.ts.net:10000/` | ❌ 502 |
-| Web/Tidewater | `sherlock.tailca47fa.ts.net/` | ❌ 502 |
-| Web/The Case of the Silent Witness | `3.109.203.178:5000` | ❌ unreachable |
+| Challenge | URL | Status | Local copy in this repo |
+|---|---|---|---|
+| Computer Vision/The Visual Labyrinth | `sherlockd.gdgrvce.club/visual-labyrinth/` | ✅ 200 | `local-instance/` — static snapshot + `serve.py` |
+| OSINT/The Reichenbach Heist | `sherlockd.gdgrvce.club/reichenbach/` | ✅ 200 | `local-instance/` — static snapshot incl. images + `serve.py` |
+| Miscellaneous/The Resurfaced Case | `scotland-yard-ctf.vercel.app` | ✅ 200 | `local-recreation/` — full functional Flask app (verified end-to-end) |
+| Web/The Ledger of Unsent Invoices | `claims.gdgrvce.club` | ✅ 200 | `local-instance/` — static snapshot + `serve.py` |
+| Web/The Napoleon of Crime | `dossier.gdgrvce.club` | ✅ 200 | `local-instance/` — static snapshot incl. Next.js assets + `serve.py` |
+| Web/The Game is A Foot ! | `sherlock.tailca47fa.ts.net:8443/game/` | ❌ 502 | `instance/` — full functional Flask recreation (templates, all 4 leaks) |
+| Web/Case of the Vanishing Client | `sherlock.tailca47fa.ts.net:8443/vanishing/` | ❌ 502 | `local-instance/` — documented hint-based scaffold (`stub_app.py`) |
+| Web/The Adventure of the Three Desks | `sherlock.tailca47fa.ts.net:8443/` | ❌ 502 | `local-instance/` — documented hint-based scaffold (`stub_app.py`) |
+| Web/The Adventure of the Crooked Clock-Marks | `sherlock.tailca47fa.ts.net:10000/` | ❌ 502 | `local-instance/` — documented hint-based scaffold (`stub_app.py`) |
+| Web/Tidewater | `sherlock.tailca47fa.ts.net/` | ❌ 502 | `local-instance/` — documented hint-based scaffold (`stub_app.py`) |
+| Web/The Case of the Silent Witness | `3.109.203.178:5000` | ❌ unreachable | `server/` — functional Flask recreation (timing oracle + `solve.py` + Dockerfile) |
 
 The `tailca47fa.ts.net` endpoints are behind a Tailscale network and return 502 from outside; the raw-IP service is down. These cannot be recreated without the original source or a valid network path.
 
 ## Recreations included in this repo
 
-- [`Miscellaneous/The Resurfaced Case/local-recreation/`](Miscellaneous/The%20Resurfaced%20Case/local-recreation/) — a complete, self-contained Flask recreation of the Scotland Yard Personnel Gateway, including all captured static assets, the evidence bundle, the signed-cookie session logic, the mass-assignment flaw, the operator terminal, and the evidence-gating flow. Verified end-to-end.
+Fidelity levels:
+
+- **Functional replica** — a runnable app with the intended behaviour and flag reproduced. Full copies exist for `Miscellaneous/The Resurfaced Case/local-recreation/`, `Web Exploitation/The Game is A Foot !/instance/`, and `Web Exploitation/The Case of the Silent Witness/server/`.
+- **Static snapshot** — real HTML/CSS/JS/images captured from the still-live sites (`local-instance/snapshot/` in Visual Labyrinth, Reichenbach Heist, Ledger of Unsent Invoices, Napoleon of Crime). Run with the included `serve.py`; server-side state (sessions, per-session downloads) is not reproduced.
+- **Hint-based scaffold** — for the four Tailscale services that are unreachable and have no writeup (`local-instance/` in Vanishing Client, Three Desks, Crooked Clock-Marks, Tidewater). These are re-solve checklists, not faithful copies.
+
+`Reverse Engineering/Deleted But Not Gone` also now includes a vendored checkout of its public GitHub source plus `baker-street-casebook.bundle`, which preserves the full git history needed for the solve. See `SOURCE_NOTE.md` there.
 
 ## Notes
 
