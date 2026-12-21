@@ -21,18 +21,18 @@ Then run the app listed below and open the given URL. Each `local-instance/` fol
 | [Computer Vision/The Visual Labyrinth](Computer%20Vision/The%20Visual%20Labyrinth/local-instance/) | `python3 app.py` | `127.0.0.1:5000/visual-labyrinth/` | Real recovered flag; gateway unscramble, evidence XOR filter and slot permutation. Run `python3 solve.py`. See [WRITEUP.md](Computer%20Vision/The%20Visual%20Labyrinth/WRITEUP.md). |
 | [Cryptography/The Peppercorn Permutation](Cryptography/The%20Peppercorn%20Permutation/local-instance/) | `python3 app.py` then `python3 solve.py` | `127.0.0.1:5000/` | Tally Lamp oracle: all-one-mark cards recover the 66-mark key, then decrypt the five strips. See [WRITEUP.md](Cryptography/The%20Peppercorn%20Permutation/WRITEUP.md). |
 
-## Rebuilds from challenge description (illustrative flags)
+## Rebuilds from challenge description
 
-These originals are down (Tailscale 502 or unrelated outage) or degraded; except where noted below, the replicas implement the attack surface described in the challenge and use representative flags so the technique can be practised offline. Visual Labyrinth now has a real recovered flag and a verified end-to-end solver.
+These originals are down (Tailscale 502 or unrelated outage) or degraded; the replicas implement the attack surface described in the challenge. Thanks to the [dianokor writeups](https://github.com/dianokor/write-up/tree/master/2026/sherlockd_quals) (vendored into each challenge folder as `WRITEUP_dianokor.md`), the real flags for most of these are now known and are used in the local replicas. Where the original flag is still unknown, the local flag remains illustrative.
 
-| Challenge | Run | URL | Technique |
-|---|---|---|---|
-| [Web/The Ledger of Unsent Invoices](Web%20Exploitation/The%20Ledger%20of%20Unsent%20Invoices/local-instance/) | `python3 app.py` | `127.0.0.1:5000/` | Role/seal trust → night auditor → sealed margin note |
-| [Web/The Napoleon of Crime](Web%20Exploitation/The%20Napoleon%20of%20Crime/local-instance/) | `python3 app.py` | `127.0.0.1:5000/` | Retired unauthenticated `/export.json` ledger |
-| [Web/The Adventure of the Three Desks](Web%20Exploitation/The%20Adventure%20of%20the%20Three%20Desks/local-instance/) | `python3 app.py` | `127.0.0.1:8000/` | Request smuggling / parser differential → `/backroom` |
-| [Web/Case of the Vanishing Client](Web%20Exploitation/Case%20of%20the%20Vanishing%20Client/local-instance/) | `python3 app.py` | `127.0.0.1:8000/` | Soft-deleted record via `/case/M-221`, `/audit`, `/export.json` |
-| [Web/Tidewater](Web%20Exploitation/Tidewater/local-instance/) | `python3 app.py` | `127.0.0.1:8000/` | SSRF from public berth lookup to internal settlement |
-| [Web/The Adventure of the Crooked Clock-Marks](Web%20Exploitation/The%20Adventure%20of%20the%20Crooked%20Clock-Marks/local-instance/) | `python3 app.py` | `127.0.0.1:10000/` | SSRF + two clock-stamp outliers among 41 dockets |
+| Challenge | Run | URL | Technique | Flag source |
+|---|---|---|---|---|
+| [Web/The Ledger of Unsent Invoices](Web%20Exploitation/The%20Ledger%20of%20Unsent%20Invoices/local-instance/) | `python3 app.py` | `127.0.0.1:5000/` | Warrant-cookie clearance tamper → SQLi (`UNION VALUES`) → SSRF `/mirror` → night audit → bureau mark | **Real** (`sherlockd{1nv01ce_0f_C1nd3r5_wright}gdg`) |
+| [Web/The Napoleon of Crime](Web%20Exploitation/The%20Napoleon%20of%20Crime/local-instance/) | `python3 app.py` | `127.0.0.1:5000/` | `department:admin` self-registration → cross-host SSO token → transaction-hash ledger file | **Real** (`sherlockdgdg{th3_n4p0l30n_0f_cr1m3_BASKERVILLE-221B-SEAL-f828}`) |
+| [Web/The Adventure of the Three Desks](Web%20Exploitation/The%20Adventure%20of%20the%20Three%20Desks/local-instance/) | `python3 app.py` | `127.0.0.1:8000/` | Dual `Content-Length` request smuggling → `/backroom` ticket + finalize | **Real** (`sherlockdgdg{thr33_d3sks_0n3_str34m_71c4}`) |
+| [Web/Case of the Vanishing Client](Web%20Exploitation/Case%20of%20the%20Vanishing%20Client/local-instance/) | `python3 app.py` | `127.0.0.1:8000/` | Soft-deleted record via `/case/M-221`, `/audit`, `/export.json` | illustrative (original unsolved) |
+| [Web/Tidewater](Web%20Exploitation/Tidewater/local-instance/) | `python3 app.py` | `127.0.0.1:8000/` | SSRF from public berth lookup to internal settlement | illustrative (original unsolved) |
+| [Web/The Adventure of the Crooked Clock-Marks](Web%20Exploitation/The%20Adventure%20of%20the%20Crooked%20Clock-Marks/local-instance/) | `python3 app.py` | `127.0.0.1:10000/` | Open-redirect SSRF → ECDSA HNP from 10-bit clock leaks → SHA-1 length extension | **Real** (`sherlockdgdg{w1tn3ss_c0ll1s10n_59c2}`) |
 
 ## Static snapshots
 
@@ -46,5 +46,6 @@ cd "<challenge>/local-instance" && python3 serve.py 8000
 
 - Originals that are offline: the five `sherlock.tailca47fa.ts.net` apps and `3.109.203.178:5000`.
 - Originals currently degraded: Visual Labyrinth (`POST` → HTTP 500), Ledger (`register` → "closed for the night"), Dossier (`/api/register` → database not accepting connections), Reichenbach final dispatch page (`v-marlowe-1889.github.io` → 404).
-- Where the original flag could not be recovered, the local flag is illustrative. It exercises the same vulnerability but is not the CTF's real submission value. Visual Labyrinth is an exception: its real flag was recovered from the live terminal and is used in the local replay.
+- Where the original flag could not be recovered, the local flag is illustrative. It exercises the same vulnerability but is not the CTF's real submission value. Visual Labyrinth, Ledger of Unsent Invoices, Napoleon of Crime, Three Desks and Crooked Clock-Marks use real flags recovered from the live services / published writeups. Only Case of the Vanishing Client and Tidewater remain illustrative (the originals were never solved).
+- Full reference writeups for 37 challenges (from [dianokor/write-up](https://github.com/dianokor/write-up/tree/master/2026/sherlockd_quals)) are vendored into each challenge folder as `WRITEUP_dianokor.md`. These are in Korean and include the real flags, exact request formats, and attack chains used to reproduce the instances. The five challenges diano did not solve (Crossfire, Relief, Tidewater, Vanishing Client, PWN) have no reference writeup.
 - For byte-accurate HTML/CSS/JS, use the static snapshots; functional replicas intentionally simplify styling and backend storage (in-memory dicts/SQLite).

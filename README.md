@@ -6,6 +6,7 @@ Additional resources:
 
 - [CHALLENGE_AUDIT.md](CHALLENGE_AUDIT.md) — which challenges have source files, which need a live website/service, and included recreations.
 - [RECREATIONS.md](RECREATIONS.md) — index of all local web-instance recreations with run commands and solve hints.
+- **Reference writeups:** each challenge folder contains `WRITEUP_dianokor.md`, a full Korean writeup from [dianokor/write-up](https://github.com/dianokor/write-up/tree/master/2026/sherlockd_quals) with the real flag and exact attack chain. 37 challenges are covered; the five diano did not solve (Crossfire, Relief, Tidewater, Vanishing Client, PWN) have none.
 
 ## Solved writeups
 
