@@ -15,6 +15,11 @@ Additional resources:
 | Baker Street / The Silent Porter | `sherlocked{RWRGRRGGWGGRGW}gdg` | [WRITEUP.md](Baker%20Street/The%20Silent%20Porter/WRITEUP.md) |
 | Baker Street / A Carol in Brass | `sherlocked{THEANGELISHOLLOWR8NJ6W4C}gdg` | [WRITEUP.md](Baker%20Street/A%20Carol%20in%20Brass/WRITEUP.md) |
 | Computer Vision / The Visual Labyrinth | `sherlockd{v1su4l_l4byr1nth_cf0ee8c13633649cee02}gdg` | [WRITEUP.md](Computer%20Vision/The%20Visual%20Labyrinth/WRITEUP.md) |
+| Computer Vision / Deduction From the Noise | `sherlockdgdg{s33_wh4t_h0lm3s_s33s}` | [WRITEUP.md](Computer%20Vision/Deduction%20From%20the%20Noise/WRITEUP.md) |
+| Cryptography / The Peppercorn Permutation | `sherlockdgdg{qu1nc3_4nd_5cumb1e_117}` | [WRITEUP.md](Cryptography/The%20Peppercorn%20Permutation/WRITEUP.md) |
+| Forensics / The Photograph at 221 B | `sherlockdgdg{STPANCRAS_10}` | [WRITEUP.md](Forensics/The%20Photograph%20at%20221%20B/WRITEUP.md) |
+| Reverse Engineering / Deleted But Not Gone | `sherlockdgdg{d3l3t3d_bu7_n0t_g0n3}` | [WRITEUP.md](Reverse%20Engineering/Deleted%20But%20Not%20Gone/WRITEUP.md) |
+| Reverse Engineering / The Vault of the Loom | `sherlockdgdg{1eee_754_poly_m4dn}` | [WRITEUP.md](Reverse%20Engineering/The%20Vault%20of%20the%20Loom/WRITEUP.md) |
 | Forensics / The Withdrawn Enclosure | `sherlockdgdg{struck_from_the_record_not_the_file}` | [WRITEUP.md](Forensics/The%20Withdrawn%20Enclosure/WRITEUP.md) |
 | Cryptography / The Crooked Meridian | `sherlockdgdg{9_b3nt_l1n3s_2_f4ls3_st4mps_e64dc2e180f08f81f9fddd2cc532bdab}` | [WRITEUP.md](Cryptography/The%20Crooked%20Meridian/WRITEUP.md) |
 | Reverse Engineering / The Fourth Clock | `sherlockdgdg{4_cl0cks_1_sp00l__1cc7fb5f5684f3ffff7dd76efa178044}` | [WRITEUP.md](Reverse%20Engineering/The%20Fourth%20Clock/WRITEUP.md) |

@@ -19,6 +19,7 @@ Then run the app listed below and open the given URL. Each `local-instance/` fol
 | [Web/The Case of the Silent Witness](Web%20Exploitation/The%20Case%20of%20the%20Silent%20Witness/local-instance/) | `python3 app.py` | `127.0.0.1:5000/` | Timing oracle; run `python3 solve.py`. See [WRITEUP.md](Web%20Exploitation/The%20Case%20of%20the%20Silent%20Witness/WRITEUP.md). |
 | [OSINT/The Reichenbach Heist](OSINT/The%20Reichenbach%20Heist/local-instance/) | `python3 app.py` | `127.0.0.1:5000/` | Shadow math → hour 09, alibis → surname `marlowe`, follow dispatch. Final phrase reconstructed (original site offline). |
 | [Computer Vision/The Visual Labyrinth](Computer%20Vision/The%20Visual%20Labyrinth/local-instance/) | `python3 app.py` | `127.0.0.1:5000/visual-labyrinth/` | Real recovered flag; gateway unscramble, evidence XOR filter and slot permutation. Run `python3 solve.py`. See [WRITEUP.md](Computer%20Vision/The%20Visual%20Labyrinth/WRITEUP.md). |
+| [Cryptography/The Peppercorn Permutation](Cryptography/The%20Peppercorn%20Permutation/local-instance/) | `python3 app.py` then `python3 solve.py` | `127.0.0.1:5000/` | Tally Lamp oracle: all-one-mark cards recover the 66-mark key, then decrypt the five strips. See [WRITEUP.md](Cryptography/The%20Peppercorn%20Permutation/WRITEUP.md). |
 
 ## Rebuilds from challenge description (illustrative flags)
 
