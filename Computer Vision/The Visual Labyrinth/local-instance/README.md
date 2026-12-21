@@ -1,39 +1,30 @@
-# Local instance — The Visual Labyrinth
+# The Visual Labyrinth — local replay
 
-**Fidelity: static snapshot.** Static snapshot of the live terminal captured from https://sherlockd.gdgrvce.club/visual-labyrinth/. The real terminal issues per-session evidence downloads and reveals the flag on unlock; this snapshot preserves the landing page, styling, and client-side assets only — the server-side session logic is not reproducible offline.
-
-## Run
-
-```bash
-cd "$(dirname "$0")"
-python3 serve.py 8000
-```
-
-Then open the captured page in a browser:
-
-```
-http://localhost:8000/visual-labyrinth/
-```
-
-## Contents
-
-- `snapshot/` — HTML, CSS, JS and images captured from the live service on 2026-12-21.
-- `serve.py` — minimal static file server (standard library only).
-
-## Limitations
-
-This is a capture of the public/static surface only. Any challenge logic that depends on server-side state (sessions, cookies, per-session downloads, authentication, timing behaviour) is **not** reproduced. Use the original URL if it is still online, and consult the challenge `README.md` / `WRITEUP.md` for the intended solution path.
-
-
-## Functional replica (added)
-
-A runnable Flask replica is included as `app.py` for the challenge logic described above.
-It is a **reconstruction**, not a byte-faithful copy of the original service; the flags
-are representative so the intended technique can be practised offline.
+Faithful, self-contained replay of the live terminal. All constants and the
+final flag were recovered from the real session; the evidence images are
+regenerated locally with the same encoding, so no large binary blobs are
+needed in the repository.
 
 ```bash
-pip3 install flask
+pip3 install flask pillow numpy
+cd "Computer Vision/The Visual Labyrinth/local-instance"
 python3 app.py
+# in a second shell
+python3 solve.py
 ```
 
-Open <http://127.0.0.1:5000/>. Solve: Start a session, read the gateway key from gateway.png, unlock, then read the flag.
+Endpoints (same shape as the original):
+
+- `POST /visual-labyrinth/` with `action=start`
+- `GET /visual-labyrinth/gateway.png`
+- `POST /visual-labyrinth/` with `action=submit&answer=<gateway key>`
+- `GET /visual-labyrinth/evidence.zip`
+- `POST /visual-labyrinth/` with `action=submit&answer=<vault answer>` → real flag
+
+`gateway.png` is the actual scrambled image captured from the live service.
+`solve.py` inverts the 21-pass pixel transform, writes the readable image,
+decodes the 20 generated evidence images, filters the genuine records with the
+`sum(char codes) % 13 == 0` check, applies the `(41k+7) mod 120` permutation,
+submits the 32-character vault answer and prints the flag.
+
+See [`../WRITEUP.md`](../WRITEUP.md) for the full solve.

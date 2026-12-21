@@ -51,7 +51,7 @@ These need a running web application. Reachability at audit time (2026-12-20):
 
 | Challenge | URL | Status | Local copy in this repo |
 |---|---|---|---|
-| Computer Vision/The Visual Labyrinth | `sherlockd.gdgrvce.club/visual-labyrinth/` | ✅ 200 | `local-instance/` — static snapshot + `serve.py` |
+| Computer Vision/The Visual Labyrinth | `sherlockd.gdgrvce.club/visual-labyrinth/` | ✅ 200 (POST degraded) | `local-instance/` — verified functional replay with real flag, captured `gateway.png`, `solve.py` + static snapshot |
 | OSINT/The Reichenbach Heist | `sherlockd.gdgrvce.club/reichenbach/` | ✅ 200 | `local-instance/` — static snapshot incl. images + `serve.py` |
 | Miscellaneous/The Resurfaced Case | `scotland-yard-ctf.vercel.app` | ✅ 200 | `local-recreation/` — full functional Flask app (verified end-to-end) |
 | Web/The Ledger of Unsent Invoices | `claims.gdgrvce.club` | ✅ 200 | `local-instance/` — static snapshot + `serve.py` |
@@ -73,8 +73,8 @@ All 10 website-dependent challenges now have a runnable local instance under the
 
 Fidelity levels:
 
-- **Functional replica** — a runnable app with the intended behaviour and flag reproduced. Full copies exist for `Miscellaneous/The Resurfaced Case/local-recreation/`, `Web Exploitation/The Game is A Foot !/instance/`, `Web Exploitation/The Case of the Silent Witness/server/`, and `OSINT/The Reichenbach Heist/local-instance/`.
-- **Rebuild from description** — a runnable Flask app implementing the attack surface from the challenge text; flags are illustrative. Added to Visual Labyrinth, Ledger of Unsent Invoices, Napoleon of Crime, Three Desks, Vanishing Client, Tidewater, and Crooked Clock-Marks `local-instance/` folders.
+- **Functional replica** — a runnable app with the intended behaviour and flag reproduced. Full copies exist for `Miscellaneous/The Resurfaced Case/local-recreation/`, `Web Exploitation/The Game is A Foot !/instance/`, `Web Exploitation/The Case of the Silent Witness/server/`, `OSINT/The Reichenbach Heist/local-instance/`, and `Computer Vision/The Visual Labyrinth/local-instance/` (real recovered flag; verified end-to-end with `solve.py`).
+- **Rebuild from description** — a runnable Flask app implementing the attack surface from the challenge text; flags are illustrative. Added to Ledger of Unsent Invoices, Napoleon of Crime, Three Desks, Vanishing Client, Tidewater, and Crooked Clock-Marks `local-instance/` folders.
 - **Static snapshot** — real HTML/CSS/JS/images captured from the still-live sites (`local-instance/snapshot/` in Visual Labyrinth, Reichenbach Heist, Ledger of Unsent Invoices, Napoleon of Crime). Run with the included `serve.py`; server-side state (sessions, per-session downloads) is not reproduced.
 
 `Reverse Engineering/Deleted But Not Gone` also now includes a vendored checkout of its public GitHub source plus `baker-street-casebook.bundle`, which preserves the full git history needed for the solve. See `SOURCE_NOTE.md` there.
@@ -83,11 +83,11 @@ Replica fidelity falls into three tiers, documented per folder:
 
 | Tier | Meaning | Challenges |
 |---|---|---|
-| **Functional replica** | Server logic rebuilt from captured responses / writeups; intended solve works offline | The Resurfaced Case, The Game is A Foot, The Case of the Silent Witness, The Reichenbach Heist |
-| **Rebuild from description** | Attack surface implemented from the challenge text; flags are representative, not original | Visual Labyrinth, Ledger of Unsent Invoices, Napoleon of Crime, Three Desks, Vanishing Client, Tidewater, Crooked Clock-Marks |
+| **Functional replica** | Server logic rebuilt from captured responses / writeups; intended solve works offline | The Resurfaced Case, The Game is A Foot, The Case of the Silent Witness, The Reichenbach Heist, The Visual Labyrinth |
+| **Rebuild from description** | Attack surface implemented from the challenge text; flags are representative, not original | Ledger of Unsent Invoices, Napoleon of Crime, Three Desks, Vanishing Client, Tidewater, Crooked Clock-Marks |
 | **Static snapshot** | Original HTML/CSS/JS/images only (kept alongside replicas) | Reichenbach, Visual Labyrinth, Ledger, Napoleon, Resurfaced Case |
 
-Note: for the seven "rebuild from description" challenges the original service is down and no writeup exists, so the local flags are illustrative. They let you practise the intended technique; they are not the CTF's real flags.
+Note: for the six "rebuild from description" challenges the original service is down and no writeup exists, so the local flags are illustrative. They let you practise the intended technique; they are not the CTF's real flags.
 
 ## Notes
 
