@@ -8,7 +8,7 @@ Audit of all 42 challenges in this archive: whether the challenge source files a
 |---|---:|---:|---:|---:|
 | Baker Street | 2 | 2 | 0 | 0 |
 | Computer Vision | 3 | 2 | 1 | 0 |
-| Cryptography | 5 | 5 | 0 | 0 |
+| Cryptography | 5 | 5 | 1 | 0 |
 | Forensics | 6 | 6 | 0 | 0 |
 | Miscellaneous | 3 | 3 | 1 | 0 |
 | Morrow Street | 2 | 2 | 0 | 0 |
@@ -17,9 +17,9 @@ Audit of all 42 challenges in this archive: whether the challenge source files a
 | Reverse Engineering | 5 | 4 | 0 | 0 |
 | Steganography | 1 | 1 | 0 | 0 |
 | Web Exploitation | 8 | 0 | 8 | 0 |
-| **Total** | **42** | **28** | **11** | **0** |
+| **Total** | **42** | **27** | **12** | **0** |
 
-**Key finding:** 28 of 42 challenges are fully playable offline from the files in this repo. None of the challenges require a netcat-style interactive service — the PWN challenge explicitly states "Network: None. The archive is the complete player environment." and the IP addresses in the forensics challenges are packet-capture data, not live endpoints. The remaining 14 challenges are either pure OSINT (no source file by design) or require a live website.
+**Key finding:** 27 of 42 challenges are fully playable offline from the files in this repo. None of the challenges require a netcat-style interactive service — the PWN challenge explicitly states "Network: None. The archive is the complete player environment." and the IP addresses in the forensics challenges are packet-capture data, not live endpoints. The remaining 15 challenges are either pure OSINT (no source file by design) or require a live website.
 
 ## Fully offline — source files present (28)
 
@@ -27,7 +27,7 @@ These have everything needed locally:
 
 - **Baker Street:** A Carol in Brass, The Silent Porter
 - **Computer Vision:** Deduction From the Noise, The Photograph That Lies
-- **Cryptography:** A Choir of Glass, Deadletter, The Crooked Meridian, The Peppercorn Permutation, The Valley of Fear
+- **Cryptography:** A Choir of Glass, Deadletter, The Crooked Meridian, The Valley of Fear (The Peppercorn Permutation has handout files but also needs the live `lamp.gdgrvce.club` oracle — see "Require a live website")
 - **Forensics:** Crossfire, Four Way Split, Palimpsest, The Photograph at 221 B, The Withdrawn Enclosure, Ticketmaster
 - **Miscellaneous:** The Hollow Loom, The Musgrave Ritual, The Resurfaced Case (+ offline recreation)
 - **Morrow Street:** After the Tone, Relief
@@ -62,12 +62,13 @@ These need a running web application. Reachability at audit time (2026-12-20):
 | Web/The Adventure of the Crooked Clock-Marks | `sherlock.tailca47fa.ts.net:10000/` | ❌ 502 | `local-instance/` — documented hint-based scaffold (`stub_app.py`) |
 | Web/Tidewater | `sherlock.tailca47fa.ts.net/` | ❌ 502 | `local-instance/` — documented hint-based scaffold (`stub_app.py`) |
 | Web/The Case of the Silent Witness | `3.109.203.178:5000` | ❌ unreachable | `server/` — functional Flask recreation (timing oracle + `solve.py` + Dockerfile) |
+| Cryptography/The Peppercorn Permutation | `lamp.gdgrvce.club` | ✅ 200 | `local-instance/` — functional oracle replica (`app.py` + `solve.py`) |
 
 The `tailca47fa.ts.net` endpoints are behind a Tailscale network and return 502 from outside; the raw-IP service is down. These cannot be recreated without the original source or a valid network path.
 
 ## Recreations included in this repo
 
-All 10 website-dependent challenges now have a runnable local instance under their challenge folder's `local-instance/` (or `instance/` for The Game is A Foot). See [`RECREATIONS.md`](RECREATIONS.md) for the full index with run commands and solve hints.
+All 11 website-dependent challenges now have a runnable local instance under their challenge folder's `local-instance/` (or `instance/` for The Game is A Foot). See [`RECREATIONS.md`](RECREATIONS.md) for the full index with run commands and solve hints.
 
 - [`Miscellaneous/The Resurfaced Case/local-recreation/`](Miscellaneous/The%20Resurfaced%20Case/local-recreation/) — a complete, self-contained Flask recreation of the Scotland Yard Personnel Gateway, including all captured static assets, the evidence bundle, the signed-cookie session logic, the mass-assignment flaw, the operator terminal, and the evidence-gating flow. Verified end-to-end.
 
