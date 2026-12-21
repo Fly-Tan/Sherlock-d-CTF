@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [Steganography] The Seventh Bearing
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | Steganography | 100 | 2026-12-20 18:04 KST |
 
@@ -13,22 +13,22 @@
 
 ### Analysis
 
-1224x1224 PNG 두 장(Plate I, Plate II)이다. 청크는 IHDR, IDAT, IEND뿐이고 메타데이터나 꼬리 데이터는 없었다.
+Two 1224x1224 PNGs (Plate I, Plate II). The chunks were only IHDR, IDAT, IEND; no metadata or trailing data.
 
-둘 다 45x45 격자이고 셀 안쪽은 22x22px, 셀 (r,c)의 원점은 (73+24r, 73+24c)다. 격자선과 라벨은 두 장이 똑같고 셀 안의 grain만 전부 다르다. 45x45는 QR version 7 크기라서 VII와 맞아떨어졌다.
+Both are 45x45 grids with 22x22px cell interiors, and cell (r,c) has origin (73+24r, 73+24c). The grid lines and labels are identical in both plates; only the grain inside the cells differs, and all of it differs. 45x45 is the size of a QR version 7, matching the VII.
 
-셀 단위로 회전, 뒤집기 8종을 맞춰 봤는데 상관계수가 0.17을 넘지 않았다. 단순 복사는 아니었다.
+I tried all 8 rotation/flip alignments cell by cell, but the correlation never exceeded 0.17. It wasn't a simple copy.
 
 <br>
 
 ### Solve
 
-탐색 범위를 넓혀 셀마다 ±6px 창을 다 맞춰 봤다. Plate II 셀 (r,c)의 grain은 Plate I의 거울 셀 (44-c, 44-r)을 anti-transpose한 것이었다. 소스 창이 열 방향으로 정확히 +2px 또는 -2px 어긋나 있었다(dy는 항상 0). 2025셀이 +2는 993개, -2는 1032개로 갈려서 셀당 1비트가 나온다.
+I widened the search and matched every ±6px window for each cell. The grain of Plate II cell (r,c) was the anti-transpose of Plate I's mirror cell (44-c, 44-r). The source window was shifted exactly +2px or −2px in the column direction (dy was always 0). Of the 2025 cells, 993 had +2 and 1032 had −2, giving one bit per cell.
 
-이 비트 격자를 그대로 QR로 읽으면 기능 패턴 일치율이 57%뿐이다. 그런데 한 열이 몇 칸 굴린 타이밍 패턴과 정확히 일치했다. 열마다 원형 회전량을 추정해 보니 7칸씩 누적되는 등차였다. VII가 QR 버전이면서 열당 회전량이었던 것이다.
+Reading this bit grid directly as a QR gives only 57% function-pattern match. But one column matched a timing pattern rolled by a few cells. Estimating the circular rotation per column gave an arithmetic progression accumulating 7 cells at a time. The VII was both the QR version and the per-column rotation amount.
 
 ```python
-# 간략화
+# simplified
 M = np.zeros((45, 45), np.uint8)
 for (r, c), (s, dy, dx) in res.items():
     M[r, c] = 1 if dx == 2 else 0
@@ -39,11 +39,11 @@ for j in range(45):
     Q[44 - j] = np.roll(X[:, j], -s)
 ```
 
-비트를 뒤집고, 열 j를 QR 행 44-j로 놓고, 회전을 되돌린 이미지를 zxing-cpp, pyzbar, OpenCV 세 디코더에 넣었다. 셋 다 같은 문자열을 냈다.
+Inverting the bits, placing column j at QR row 44-j, and undoing the rotations, I fed the image to three decoders — zxing-cpp, pyzbar, and OpenCV. All three returned the same string.
 
-#### 삽질
+#### Dead ends
 
-셀 grain 자기상관, 이미지 전체 anti-transpose, 비트 격자 8방향 QR 디코드, ASCII 해석은 모두 실패했다. 열별 회전을 찾기 전까지는 구조가 반쯤만 보였다.
+Cell-grain autocorrelation, whole-image anti-transpose, 8-direction QR decoding of the bit grid, and ASCII interpretation all failed. Until I found the per-column rotation, only half the structure was visible.
 
 <br>
 

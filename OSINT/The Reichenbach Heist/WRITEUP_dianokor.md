@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [OSINT] The Reichenbach Heist
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | OSINT | 75 | 2026-12-20 22:13 KST |
 
@@ -14,23 +14,23 @@
 
 ### Analysis
 
-dossier에 할 일이 정리돼 있었다.
+The dossier laid out what to do.
 
-- Exhibit A: 2026-09-22, Lalbagh(12.9502N 77.5846E)에서 높이 8.5m 마스트의 그림자가 6.3m, 그림자 방위 72°. 가장 가까운 정수 UTC 시를 구한다.
-- 용의자 셋의 알리바이 게시물: Marlowe(시드니 Barangaroo, 2:47 PM), Julian Vance(벵갈루루, 2:32 PM), Maya Thorne(Bangalore Palace, 2:28 PM).
-- `/reichenbach-checkpoint`에 시각과 성을 내면 dispatch가 나오고, 플래그는 `sherlockd{해독문_성_UTC시}gdg`를 leet(a->4, e->3, i->1, o->0)으로 쓴 것.
+- Exhibit A: On 2026-09-22 at Lalbagh (12.9502N 77.5846E), an 8.5 m mast cast a 6.3 m shadow at azimuth 72°. Find the nearest whole UTC hour.
+- The three suspects' alibi posts: Marlowe (Barangaroo, Sydney, 2:47 PM), Julian Vance (Bengaluru, 2:32 PM), Maya Thorne (Bangalore Palace, 2:28 PM).
+- Submitting the hour and surname to `/reichenbach-checkpoint` yields a dispatch; the flag is `sherlockd{plaintext_surname_UTC_hour}gdg` written in leet (a→4, e→3, i→1, o→0).
 
 <br>
 
 ### Solve
 
-태양 위치를 계산하니 09:00 UTC(IST 14:30)에서 고도 53.6°, 그림자 방위 72.3°, 그림자 길이 6.26m로 딱 맞았다. 시는 `09`.
+Calculating the sun's position, 09:00 UTC (14:30 IST) gave an altitude of 53.6°, a shadow azimuth of 72.3°, and a shadow length of 6.26 m — an exact match. The hour is `09`.
 
-알리바이 중 Marlowe의 시드니 사진은 "맑음"인데, 게시 시각 2:47 PM IST는 시드니 현지 19:17 AEST로 이미 해가 진 뒤다. 거짓 알리바이다.
+Among the alibis, Marlowe's Sydney photo shows "clear skies", but the posting time of 2:47 PM IST is 19:17 AEST in Sydney — after sunset. It's a false alibi.
 
-Marlowe 쪽을 더 팠다. 아바타 이미지 EXIF의 Artist가 `v.marlowe_1889`, Copyright가 `https://sherlockd.gdgrvce.club/marlowe/`였다. 거기 `robots.txt`가 `/marlowe/drops/`를 막고 있었고, 그 안에 글리프 암호 "The Reichenbach Dispatch"가 있었다. 페이지의 가림 표시가 editions 저장소를 가리켰고, 키 시트는 그 저장소의 첫 커밋(`dc77902`)에 남아 있었다. 다음 커밋에서 가려진 것이다. 해독문 `THE STRADIVARIUS IS MINE`은 페이지 주석에 평문으로 그대로 있었다.
+I dug further into Marlowe. The EXIF of the avatar image had Artist `v.marlowe_1889` and Copyright `https://sherlockd.gdgrvce.club/marlowe/`. There, `robots.txt` disallowed `/marlowe/drops/`, which contained a glyph cipher "The Reichenbach Dispatch". A redaction mark on the page pointed to the editions repository, and the key sheet was left in that repository's first commit (`dc77902`) — it was redacted in the next commit. The plaintext `THE STRADIVARIUS IS MINE` was sitting right in a page comment.
 
-checkpoint에 `09`, `Marlowe`를 내니 "The evidence agrees"가 나왔다. 해독문, 성, 시를 leet으로 이어 붙였다.
+Submitting `09` and `Marlowe` to the checkpoint returned "The evidence agrees". I joined the plaintext, surname, and hour in leet.
 
 <br>
 

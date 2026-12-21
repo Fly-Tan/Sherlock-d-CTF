@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [OSINT] Insanity Check
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | OSINT | 50 | 2026-12-20 18:49 KST |
 
@@ -14,21 +14,21 @@
 
 ### Analysis
 
-첨부도 접속 정보도 없다. "The Cipher"와 "drop"은 Deadletter 문제 세계관이다. Deadletter 3단계에서 Discord 서버 Cipher's Laboratory 초대장이 나오는데, 그 서버가 drop인 것 같았음.
+There is no attachment and no connection info. "The Cipher" and "drop" belong to the world of the Deadletter challenge. In Deadletter stage 3 an invite to the Discord server "Cipher's Laboratory" appears, and I figured that server was the drop.
 
-서버에 들어가 보면 보이는 건 입장 알림만 있는 `#general`과 암호 과제를 내는 봇 하나다. 다들 봇 쪽 암호만 풀고 있을 테니, "암호화되지 않은 편지"는 서버 어딘가에 그냥 평문으로 놓여 있을 것 같았음.
+Inside the server you see `#general`, which only has a join notice, and a single bot handing out cipher tasks. Since everyone would be busy solving the bot's ciphers, I guessed the "unencrypted letter" was just sitting somewhere in the server in plaintext.
 
 <br>
 
 ### Solve
 
-서버 채널을 다시 훑다가 음성 채널 `General`을 찾았다. Discord 음성 채널에는 딸린 텍스트 채팅이 있는데, 거기에 메시지가 딱 하나 있었고 그게 플래그였다. 음성 채널에 접속할 필요는 없었다.
+Scanning the server channels again, I found the voice channel `General`. Discord voice channels have an attached text chat, and there was exactly one message there — that was the flag. There was no need to join the voice channel.
 
-메시지 그대로, gdg 접미사 없이 넣어 정답 처리됐다.
+I submitted the message as-is, without the gdg suffix, and it was accepted.
 
-#### 삽질
+#### Dead ends
 
-봇에게 받은 숫자, safehouse 이미지 비트평면, DNS TXT, 비슷한 이름의 GitHub 계정까지 뒤졌지만 다 헛수고였다. `{3347447927}`, `{p}`, `{o}`는 오답이었다. 대회 `/rules` 페이지의 숨은 주석도 여기 넣어 봤는데 오답이었고, 그 값은 같이 올라온 [sanity check](../sanity-check/)의 답이었다.
+I dug through the numbers I got from the bot, the bit planes of the safehouse image, DNS TXT records, and even similarly named GitHub accounts — all dead ends. `{3347447927}`, `{p}`, and `{o}` were wrong. I also tried the hidden comment on the competition's `/rules` page here; that was wrong too, and that value was the answer to the [sanity check](../sanity-check/) posted at the same time.
 
 <br>
 

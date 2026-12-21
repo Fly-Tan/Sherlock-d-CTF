@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [Reverse Engineering] The Fourth Clock
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | Reverse Engineering | 100 | 2026-12-20 14:15 KST |
 
@@ -14,38 +14,38 @@
 
 ### Analysis
 
-`clock` 바이너리와 spool 파일, 벤치 카드 3장을 받았다. spool 구조는 이렇다.
+We received the `clock` binary, a spool file, and three bench cards. The spool structure is:
 
-- magic `CLK5SPL`, `0x08`에 시계당 레코드 수 N(레코드 24바이트, 띠 4개는 `0xc0`부터)
-- `0x0c` 초기 키, `0x2c` 초기 chooser
-- `0x34..0xc0` 최종 wheel, 키, chooser, 알파벳(바이너리가 이 값과 비교)
-- 끝에 FNV-1a64 트레일러
+- magic `CLK5SPL`, at `0x08` the number of records per clock N (records are 24 bytes, the four ribbons start at `0xc0`)
+- `0x0c` initial key, `0x2c` initial chooser
+- `0x34..0xc0` final wheel, key, chooser, alphabet (the binary compares against these values)
+- an FNV-1a64 trailer at the end
 
-명령 9종(movement)은 `.rodata 0x3100`의 카드로 봉인된 작은 레지스터 프로그램이었다. 하나씩 풀어 보니 모두 역연산이 된다. 4번과 7번은 두 레지스터를 맞바꾸거나 빌려 주는 형태였다.
+The nine commands (movements) were a small register program sealed in cards at `.rodata 0x3100`. Unsealing them one by one showed they are all invertible. Commands 4 and 7 swap or borrow two registers.
 
 <br>
 
 ### Solve
 
-먼저 정방향 에뮬레이터를 만들어 벤치 카드 3장의 최종 페이지가 바이너리와 똑같이 나오는지 확인했다. 그다음 최종 상태에서 거꾸로 DFS를 돌렸다. 단계마다 네 시계 중 어느 것이 직전에 움직였는지 가정하고, 레코드 seal 검사와 "그 상태에서 정말 그 시계가 골라지는가"(chooser) 검사로 가지를 쳤다.
+I first built a forward emulator and confirmed the three bench cards produced final pages matching the binary. Then I ran DFS backwards from the final state. At each step I assumed which of the four clocks had moved last, and pruned branches with the record seal check and the "is this clock actually chosen in this state" (chooser) check.
 
 ```python
-def unmove(o, A2, B2, D, imm, sh):   # movement o 이후 값 -> 이전 값
+def unmove(o, A2, B2, D, imm, sh):   # values after movement o -> before
     if o == 0: return (A2 - (rol(B2, sh) ^ imm)) & M, B2
     if o == 1: return A2 ^ ((rol(B2, sh) * (imm | 1)) & M), B2
     if o == 6: return (((A2 - B2) & M) * pow(imm | 1, -1, 1 << 64)) & M, B2
     if o == 8: return sbox_inv(A2 ^ rol(B2, sh) ^ imm), B2
-    # 간략화 (나머지 movement 생략)
+    # simplified (remaining movements omitted)
 
-# DFS 한 단계 (간략화, 다 쓴 시계 건너뛰기 생략)
+# one DFS step (simplified, skipping used-clock handling)
 if not seal_ok(buf, c, p, key):
     continue
-cc = (ch_old ^ fw(W2, 4, t)) & 3      # 복원한 상태에서 골라지는 시계
+cc = (ch_old ^ fw(W2, 4, t)) & 3      # clock chosen in the restored state
 if cc != c:
     continue
 ```
 
-이력은 하나로 정해졌다. 복원한 초기 wheel 8개(64바이트)를 이어 붙이면 그대로 플래그 문자열이다. 실제 바이너리에 넣으니 `accepted`가 나왔고, 한 글자만 바꾸면 거절됐다.
+The history was uniquely determined. Concatenating the eight restored initial wheels (64 bytes) gives the flag string directly. Feeding it to the real binary returned `accepted`, and changing a single character was rejected.
 
 <br>
 

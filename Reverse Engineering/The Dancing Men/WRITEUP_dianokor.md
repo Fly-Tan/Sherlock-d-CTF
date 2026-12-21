@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [Reverse Engineering] The Dancing Men
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | Reverse Engineering | 50 | 2026-12-20 14:15 KST |
 
@@ -13,21 +13,21 @@
 
 ### Analysis
 
-패스키를 묻는 Windows PE64다. 안에는 커스텀 VM이 있다.
+A Windows PE64 that asks for a passkey. Inside is a custom VM.
 
-- 256바이트 테이블은 .rdata 바이트에 `(0x37 - 0x63*i)`를 XOR해서 만든다.
-- VM 바이트코드(0x388바이트)와 문자열은 이 테이블을 시드로 한 ARX 스펀지 해시 출력과 XOR돼 있다. 도메인 값만 다르다(문자열 0x1001, 코드 0x2002).
-- 명령어는 8바이트이고 다시 테이블과 XOR한 뒤 디스패처 표로 핸들러를 고른다.
+- A 256-byte table is built by XORing `.rdata` bytes with `(0x37 - 0x63*i)`.
+- The VM bytecode (0x388 bytes) and strings are XORed with the output of an ARX sponge hash seeded with this table; only the domain values differ (strings 0x1001, code 0x2002).
+- Instructions are 8 bytes, XORed again with the table, then a dispatch table selects the handler.
 
-해시와 VM을 파이썬으로 옮겨 그대로 돌렸다.
+I ported the hash and VM to Python and ran it as-is.
 
 <br>
 
 ### Solve
 
-패스키 검사는 바이트마다 역연산이 되는 식이라 27글자 패스키(`<redacted>`)는 금방 나왔다. 그런데 설명대로 패스키는 손잡이일 뿐이었다.
+The passkey check was an expression invertible byte by byte, so the 27-character passkey (`<redacted>`) came out quickly. But as the description said, the passkey was only the handle.
 
-VM은 성공하면 mem[0x100]=1을 쓰고 key16을 만드는데, 이 key16이 입력과 무관하다. 마지막 블롭은 테이블과 key16으로 키를 두 번 해시해서 후보 7개와 XOR한다.
+On success the VM writes `mem[0x100]=1` and produces a key16, which is independent of the input. The final blob is XORed with the result of hashing the key twice with the table and key16, over seven candidates.
 
 ```python
 def final(m):
@@ -38,7 +38,7 @@ def final(m):
     return [bytes(x ^ y for x, y in zip(rd(0x20a70 + i * 0x40, 0x40), k2)) for i in range(7)]
 ```
 
-key16이 0이거나 틀리면 `CTF{th3_g4m3_15_4f00t_m0r14rty}`라는 미끼가 나온다. VM이 만든 key16을 넣으면 `CTF{d4nc1ng_m3n_0f_b4k3r_5tr33t}`가 나온다. 원문이 CTF{...} 형식이라 대회 형식으로 바꿔 제출했고 정답이었다.
+If key16 is zero or wrong, the decoy `CTF{th3_g4m3_15_4f00t_m0r14rty}` comes out. Supplying the VM-produced key16 gives `CTF{d4nc1ng_m3n_0f_b4k3r_5tr33t}`. The plaintext was in `CTF{...}` form, so I converted it to the competition format and submitted; it was correct.
 
 <br>
 

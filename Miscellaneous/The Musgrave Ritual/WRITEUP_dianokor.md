@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [Miscellaneous] The Musgrave Ritual
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | Miscellaneous | 150 | 2026-12-20 18:37 KST |
 
@@ -16,36 +16,36 @@
 
 ### Analysis
 
-첨부 `the-musgrave-ritual.xlsx`는 시트 하나에 3000열 x 4000행, 칸마다 `base64("#RRGGBB")`가 들어 있다. 칸을 그대로 픽셀로 찍으면 그림이 된다. 포스터 부제가 "A CASE IN THREE PARTS"라서 단계가 셋인 듯.
+The attachment `the-musgrave-ritual.xlsx` has a single sheet of 3000 columns x 4000 rows, each cell holding `base64("#RRGGBB")`. Plotting the cells directly as pixels produces a picture. The poster subtitle "A CASE IN THREE PARTS" suggested three stages.
 
 <br>
 
 ### Solve
 
-#### 1부: 색 장부와 도장
+#### Part 1: the colour ledger and the stamp
 
-복원한 포스터 오른쪽 아래 도장이 `MUSGRAVE-1919-PALETTE`(21자)다. slip과 XOR하면 Reddit 짧은 주소가 나온다.
+The stamp in the lower-right of the reconstructed poster is `MUSGRAVE-1919-PALETTE` (21 characters). XORing with the slip gives a Reddit short URL.
 
 ```python
 slip = bytes.fromhex("1b3c202e26612420495517584d0261383c75663321")
 print(bytes(a ^ b for a, b in zip(slip, b"MUSGRAVE-1919-PALETTE")))   # b'Visit redd.it/1yp02gd'
 ```
 
-#### 2부: 댓글과 춤추는 사람
+#### Part 2: the comments and the dancing men
 
-게시물 작성자 댓글에 A/B 5글자 묶음 79개가 있었다("plain strokes and crossed ones, set down in fives"). A=0, B=1로 5비트씩 읽어 base32로 풀면 `https://sherlockd.gdgrvce.club/archive/rite/plate`다.
+A comment by the post's author had 79 five-character A/B groups ("plain strokes and crossed ones, set down in fives"). Reading A=0, B=1 five bits at a time and decoding as base32 gives `https://sherlockd.gdgrvce.club/archive/rite/plate`.
 
-이 숨은 페이지에는 사진 한 장, 춤추는 사람 띠, 그리고 "춤추는 사람들의 문장은 답이 아니라 열쇠"라는 수수께끼가 있었다. 띠를 읽으면 `sherlockd{d4nc3_0f_th3_musgr4v3_1919}gdg`가 되는데, 이 전체 문자열이 사진의 steghide 암호였다. 나온 `beneath.txt`에는 gatehouse 주소와 질문("바늘은 있는데 실이 없고, 얼굴은 있는데 목소리가 없다. 북쪽을 알려 준다")이 들어 있었다. 답은 compass.
+This hidden page had a photo, a dancing-men strip, and the riddle "the dancing men's cipher is not the answer but the key". Reading the strip gives `sherlockd{d4nc3_0f_th3_musgr4v3_1919}gdg`, and this whole string was the steghide password for the photo. The extracted `beneath.txt` had the gatehouse address and a question ("I have a needle but no thread, a face but no voice. It tells the north."). The answer is compass.
 
-#### 3부: gatehouse와 desk
+#### Part 3: the gatehouse and the desk
 
-archive에서 카드를 발급받고 gatehouse에 `compass`를 내니 Google Drive 폴더 주소와 gatekeeper seal(`MR-<redacted>`)을 줬다. 폴더에는 1x5 조각 845개(case), 5x1 조각 845개(scraps), `shelves.txt`("한 선반에 13개, 벽 하나에 선반 65개")가 있었다.
+After getting a card from the archive and presenting `compass` at the gatehouse, I received a Google Drive folder address and the gatekeeper seal (`MR-<redacted>`). The folder had 845 pieces of 1x5 (case), 845 pieces of 5x1 (scraps), and `shelves.txt` ("13 per shelf, 65 shelves to a wall").
 
-scraps를 13개씩 한 줄로 놓고 65줄을 쌓으면 65x65 QR이 되고, 내용은 `/archive/present/desk`였다. desk에 seal을 내면 "main ledger에 이름이 있는 사람만 받는다"며 CTFd 로그인을 요구했다. 대회 사이트에 로그인한 브라우저에서 다시 내니 docket에 플래그가 찍혔다.
+Laying 13 scraps per row and stacking 65 rows made a 65x65 QR pointing to `/archive/present/desk`. Presenting the seal at the desk said only people named in the main ledger could receive it and demanded a CTFd login. Presenting it again from a browser logged into the competition site stamped the flag on the docket.
 
-#### 삽질
+#### Dead ends
 
-case 조각으로 만든 QR은 릭롤 링크였다. 폴더의 `000.exe`(.NET)에는 평문 플래그 `sherlockd{th3_c0l0ur_w4s_th3_w1tn3ss}gdg`가 박혀 있었는데 오답이었다. 둘 다 미끼다.
+The QR made from the case pieces was a rickroll link. The folder's `000.exe` (.NET) had a plaintext flag `sherlockd{th3_c0l0ur_w4s_th3_w1tn3ss}gdg` embedded — wrong. Both are decoys.
 
 <br>
 

@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [Cryptography] Deadletter
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | Cryptography | 100 | 2026-12-20 19:57 KST |
 
@@ -13,27 +13,27 @@
 
 ### Analysis
 
-처음 열렸을 땐 첨부도 접속 정보도 없었고, 조금 뒤 `id_badge.png`(730x756)와 `safehouse.png`(1024x509)가 올라왔다. 사원증에는 RIDGEWAY LABS, 펜으로 지운 이름 A. CIPHER, 사번 RGL-04471, 유효기간 12/26, 바코드 아래 RGL04471이 찍혀 있다. 은신처 사진은 검은 콘크리트 집이고 문패가 15A다.
+When it first opened there was no attachment and no connection info; a little later `id_badge.png` (730x756) and `safehouse.png` (1024x509) appeared. The badge shows RIDGEWAY LABS, a name crossed out in pen "A. CIPHER", employee number RGL-04471, valid until 12/26, and RGL04471 under the barcode. The safehouse photo is a black concrete house with a doorplate 15A.
 
-PNG 청크나 IEND 뒤에는 남는 데이터가 없었다. 0번 비트 평면을 그려 보니 두 이미지 모두 맨 위 몇 줄에만 뭔가 몰려 있다. RGB 최하위 비트를 행 우선, 픽셀마다 R, G, B 순으로 모아 MSB부터 묶으면 `[4바이트 big-endian 길이][JSON]`이 나온다.
+There was no data left in the PNG chunks or after IEND. Plotting bit plane 0, both images had something concentrated only in the top few rows. Collecting the RGB least-significant bits row-major, R then G then B per pixel, and packing MSB-first gives `[4-byte big-endian length][JSON]`.
 
 ```python
-# extract.py (간략화)
+# extract.py (simplified)
 a = np.array(Image.open(path).convert("RGB"))
 by = np.packbits((a & 1).reshape(-1)).tobytes()
 n = struct.unpack(">I", by[:4])[0]
 payload = by[4:4 + n]
 ```
 
-사원증에서는 `{"n_a", "e": 65537, "c"}`, 은신처에서는 `{"n_b", "alphabet"}`이 나왔다. alphabet은 대소문자와 숫자, `_`를 섞어 놓은 63글자다.
+The badge yielded `{"n_a", "e": 65537, "c"}` and the safehouse `{"n_b", "alphabet"}`. The alphabet is a shuffle of upper/lowercase letters, digits, and `_` — 63 characters.
 
 <br>
 
 ### Solve
 
-#### 1. RSA와 base-63
+#### 1. RSA and base-63
 
-n_a(1024비트)와 n_b(1023비트)의 gcd가 512비트 소수였다. n_a를 인수분해해 c를 풀면 ASCII 39글자(`qme8yh...`)가 나온다. 표준 순서 알파벳과 단순 치환해 보고 alphabet 안에서 카이사르도 돌려 봤는데 읽히는 게 없었다. 결국 alphabet 기준 base-63 수(앞자리가 큰 자리)로 읽어 바이트로 바꾸니 Discord 초대 링크가 나왔다.
+The gcd of n_a (1024-bit) and n_b (1023-bit) was a 512-bit prime. Factoring n_a and decrypting c gave a 39-character ASCII string (`qme8yh...`). A simple substitution against the standard-order alphabet and a Caesar over the alphabet produced nothing readable. Reading it as a base-63 number in the alphabet (most significant first) and converting to bytes gave a Discord invite link.
 
 ```python
 n = 0
@@ -44,7 +44,7 @@ n.to_bytes((n.bit_length() + 7) // 8, "big")   # b'https://discord.gg/<redacted>
 
 #### 2. The Handler
 
-서버 "Cipher's Laboratory"에는 글을 쓸 수 없는 #general 하나와 The Handler라는 봇이 있었다. DM으로 hello, yes를 보내면 과제를 준다.
+The server "Cipher's Laboratory" had one `#general` where you couldn't write, and a bot named The Handler. Sending hello, yes in DM gives a task.
 
 ```text
 The Cipher shattered the composite key into three structural components (n = p * q * r):
@@ -54,47 +54,47 @@ The Cipher shattered the composite key into three structural components (n = p *
 The public modulo clue to verify your final composite is: 391052 (n mod 1000003)
 ```
 
-"이전 물리적 유물"은 사원증이었다. 사번의 4471을 보내니 r로 확인됐고, p까지 보내자 "Two fragments verified. Nearly there."가 왔다. help는 "A second is sealed, requiring a derived key to unlock."만 반복한다. 숫자가 아니면 "Unrecognized input", 틀린 숫자는 크다 작다 없이 "Negative."뿐이라 봇은 검증기 역할만 하는 듯.
+"The prior physical artifact" was the badge. Sending 4471 from the employee number was confirmed as r; sending p as well returned "Two fragments verified. Nearly there." `help` only repeated "A second is sealed, requiring a derived key to unlock." Non-numeric input got "Unrecognized input", and a wrong number got only "Negative." with no higher/lower hint, so the bot acts purely as a verifier.
 
-p와 r을 알면 n mod 1000003에서 q ≡ 824405 (mod 1000003)가 나온다. 봉인을 풀어 나온 값이 진짜 q인지 오프라인에서 가리는 데 이 식을 썼다.
+Knowing p and r gives q ≡ 824405 (mod 1000003) from n mod 1000003. I used this to decide offline whether the value from the seal was the real q.
 
-#### 3. 봉인 키
+#### 3. The seal key
 
-키 만드는 규칙이 어디에도 없었다. 보이는 값으로 키를 수천만 개 만들어 봤지만 다 실패했고(삽질 참고), 그동안 이 문제를 푼 팀은 0이었다. 19:27에 Hint 1(50점)이 올라왔다.
+The rule for deriving the key was nowhere to be found. I tried tens of millions of keys built from visible values, all failing (see Dead ends), and at that point zero teams had solved it. At 19:27 Hint 1 (50 points) appeared.
 
 > The seal on the second prime was forged from two things: the prime he showed you, and a pinch of salt. The salt is only four bytes long, but each byte can be anything from 0 to 255, not just printable characters.
 
-n mod 1000003을 준 이유가 salt 2^32개 전수의 판정용인 것 같았고, 그렇다면 KDF는 해시 한 번 정도로 쌀 듯했다. 봉인이 32바이트(블록 2개)라 평문은 16~31바이트, 즉 16자리 이상 10진 문자열이거나 128비트 바이너리일 것 같았음.
+The reason they gave n mod 1000003 must be to judge all 2^32 salt candidates, which meant the KDF was probably a single hash. Since the seal is 32 bytes (two blocks), the plaintext would be 16–31 bytes — a decimal string of at least 16 digits, or a 128-bit binary.
 
-OpenMP C로 sha256, sha1, md5에 str(p)와 salt를 앞뒤로 붙이는 형태들을 넣고 2^32를 돌렸다. 마지막 블록을 먼저 풀어 PKCS7이 맞을 때만 첫 블록까지 풀고, 본문이 숫자열인지와 mod 1000003 값을 본다. 심어 둔 salt 8개로 자체 시험을 먼저 통과시켰다. 빌린 170스레드 머신에서 한 바퀴에 18초쯤 걸렸다.
+I wrote OpenMP C testing sha256, sha1, and md5 with str(p) and the salt concatenated front and back, and ran 2^32. I decrypted the last block first and checked PKCS7 before decrypting the first block, then tested whether the body was digits and matched the mod 1000003 value. I first passed a self-test with 8 planted salts. It took about 18 seconds per pass on a borrowed 170-thread machine.
 
 ```c
-/* dlc.c (간략화: 적중한 형태만) */
+/* dlc.c (simplified: the form that hit) */
 memcpy(m, "3347447927", 10); memcpy(m + 10, s, 4);   /* str(p) || salt */
-sha256(m, 14, key);                                   /* AES-256 키 */
-aes_dec(key, SEAL + 16, pt + 16);                     /* 마지막 블록 먼저 */
-pb = pt[31]; if (pb < 1 || pb > 16) return;          /* PKCS7 거르기 */
+sha256(m, 14, key);                                   /* AES-256 key */
+aes_dec(key, SEAL + 16, pt + 16);                     /* decrypt last block first */
+pb = pt[31]; if (pb < 1 || pb > 16) return;          /* PKCS7 filter */
 for (i = 32 - pb; i < 32; i++) if (pt[i] != pb) return;
 aes_dec(key, SEAL, pt);
-if (!isdig(pt, 32 - pb)) return;                      /* 10진 숫자열만 */
-/* 이후 본문 mod 1000003 == 824405 이면 HIT */
+if (!isdig(pt, 32 - pb)) return;                      /* decimal digits only */
+/* afterwards: if body mod 1000003 == 824405 -> HIT */
 ```
 
-`sha256(str(p) + salt)`를 그대로 AES-256 키로 쓴 첫 형태에서 걸렸다(salt `e39a....`). 평문은 20자리 숫자 뒤에 `0x0c` 12개, q는 `1312249118...`이다. q는 소수였고 p * q * r의 mod 1000003이 391052로 봇 값과 같았다. openssl로 따로 복호해서 한 번 더 확인했다.
+It hit on the very first form, `sha256(str(p) + salt)` used directly as the AES-256 key (salt `e39a....`). The plaintext was a 20-digit number followed by twelve `0x0c` bytes, and q was `1312249118...`. q was prime and p * q * r mod 1000003 was 391052, matching the bot. I decrypted separately with openssl to double-check.
 
-#### 4. 두 번째 시퀀스와 pcap
+#### 4. The second sequence and the pcap
 
-이 n을 보냈더니 "verification window has closed"가 왔다. 제한 시간이 있었던 듯. hello, yes로 새 값(p=3495144551, 새 봉인, n mod 1000003 = 81923)을 받아 같은 방식으로 다시 풀었다. 범위를 두 머신에 나눠 16초쯤 걸렸고(salt `34b3....`), 새 n을 내자 ACCESS GRANTED와 함께 `capture.pcap`이 왔다.
+When I sent this n, I got "verification window has closed" — there was a time limit. I got fresh values with hello, yes (p=3495144551, a new seal, n mod 1000003 = 81923) and solved it the same way. Splitting the range across two machines took about 16 seconds (salt `34b3....`), and submitting the new n returned ACCESS GRANTED along with `capture.pcap`.
 
-pcap에는 DH 교환이 있었고 p-1이 smooth해서 Pohlig-Hellman으로 이산로그가 풀렸다. 공유값 s로 만든 sha256(str(s))를 키로 AES-256-CBC를 복호하니 플래그가 나왔다. 이 단계는 노트에 결과만 남아 있어서 DH 파라미터 값은 적지 않는다.
+The pcap contained a DH exchange, and since p−1 was smooth, Pohlig–Hellman solved the discrete log. Decrypting AES-256-CBC with a key of sha256(str(s)) from the shared value s gave the flag. I only kept the results in my notes for this stage, so I did not record the DH parameter values.
 
-플래그에 gdg 접미사가 없었는데 그대로 정답 처리됐다.
+The flag had no gdg suffix but was accepted as-is.
 
-#### 삽질
+#### Dead ends
 
-- 힌트 전에는 사원증 글자, 은신처, 봇 대사, RSA 중간값을 해시, PBKDF2, HMAC 등으로 돌려 키를 4천만 개 넘게 시험했다. 유효한 PKCS7 평문은 0건이었다. 합동식과 소수 판정을 우연히 통과한 7건은 구조 없는 바이트라 버렸다.
-- 바코드는 막대 폭이 Code128 규격과 안 맞고 로고도 "RIDGEWAY LARS"로 깨져 있다. 생성 이미지의 장식인 듯.
-- q가 p처럼 32비트라면 합동식을 만족하는 소수는 199개뿐이었다. 그래도 봇에 무차별로 넣는 건 하지 않았다.
+- Before the hint I tried over 40 million keys built from the badge text, the safehouse, the bot's lines, and RSA intermediates through hashes, PBKDF2, HMAC, etc. Zero valid PKCS7 plaintexts. Seven candidates that happened to pass the congruence and primality checks were structureless bytes and I discarded them.
+- The barcode's bar widths don't match the Code128 spec, and the logo is garbled as "RIDGEWAY LARS". It's decoration on the generated image.
+- If q were 32-bit like p, only 199 primes satisfied the congruence. Even so I did not brute-force the bot.
 
 <br>
 

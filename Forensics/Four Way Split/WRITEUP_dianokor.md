@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [Forensics] Four Way Split
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | Forensics | 344 | 2026-12-20 20:35 KST |
 
@@ -13,11 +13,11 @@
 
 ### Analysis
 
-유선 캡처에서 RADIUS shared secret이 새고, 그걸로 MS-MPPE 키를 풀면 CorpNet-Ent 단말의 PMK가 나온다. 엔터프라이즈 프레임에서 조각 두 개와 게스트 키 마스크 `corp-[a-z]{8}-26`을 얻었다. 마스크는 우리 GPU로 100시간쯤 걸려서, 출제자의 파이썬 생성기를 재현해 게스트 패스프레이즈를 구하고 나머지 두 조각을 꺼냈다.
+The wired capture leaks the RADIUS shared secret, and using it to unwrap the MS-MPPE keys gives the PMK of the CorpNet-Ent stations. From the enterprise frames we get two pieces and the guest key mask `corp-[a-z]{8}-26`. The mask would take about 100 hours on our GPU, so I reproduced the author's Python generator to obtain the guest passphrase and extract the remaining two pieces.
 
-받은 파일은 `wired.pcap`, `air.pcap`, `CorpNet-Guest.22000`이다. `wired.pcap`에는 TFTP 전송 3건(`edge-01-config.txt`, `aaa-secret.part1`, `aaa-secret.part2`)과 RADIUS 인증 3쌍이 있고, 설정 백업에 `secret = base64d(part1) XOR base64d(part2)`라고 적혀 있다.
+The files received are `wired.pcap`, `air.pcap`, and `CorpNet-Guest.22000`. `wired.pcap` has three TFTP transfers (`edge-01-config.txt`, `aaa-secret.part1`, `aaa-secret.part2`) and three RADIUS authentication pairs; the config backup says `secret = base64d(part1) XOR base64d(part2)`.
 
-`air.pcap`은 앞 49프레임이 시나리오, 나머지 6,000프레임은 미끼 SSID 잡음이다. BSSID `:01`이 802.1X인 CorpNet-Ent(단말 3대), `:02`와 `:03`은 둘 다 WPA2-PSK인 CorpNet-Guest다. EAPOL Key Info가 전부 descriptor version 0(`0x0108` 등)이라 메시지는 방향과 nonce로 구분했다. 받은 `.22000`은 `:02` 핸드셰이크이고, `:03` 핸드셰이크와 게스트 그룹키는 `air.pcap`에만 있다.
+In `air.pcap`, the first 49 frames are the scenario and the remaining 6,000 are decoy SSID noise. BSSID `:01` is CorpNet-Ent (802.1X, three stations); `:02` and `:03` are both CorpNet-Guest (WPA2-PSK). All EAPOL Key Info use descriptor version 0 (e.g. `0x0108`), so I distinguished messages by direction and nonce. The provided `.22000` is the `:02` handshake; the `:03` handshake and the guest group key are only in `air.pcap`.
 
 <br>
 
@@ -25,15 +25,15 @@
 
 #### 1. CorpNet-Ent
 
-두 파트를 XOR한 RADIUS secret(`<redacted>`)과 Access-Request의 Request Authenticator로 Access-Accept의 MS-MPPE-Recv-Key를 RFC 2548대로 풀었다. 앞 32바이트가 단말 PMK이고, 세 개 모두 M2 MIC로 검증됐다.
+Using the RADIUS secret (`<redacted>`) from XORing the two parts and the Request Authenticator from the Access-Request, I decrypted the MS-MPPE-Recv-Key of the Access-Accept per RFC 2548. The first 32 bytes are the station PMK, and all three verified against M2 MICs.
 
-데이터 프레임은 8바이트 태그 CCMP다. 처음엔 태그가 계속 안 맞았는데 AAD를 잘못 만든 탓이었다. 평문에 LLC 헤더는 없다.
+Data frames are CCMP with an 8-byte tag. At first the tag never matched; the AAD was wrong. There is no LLC header in the plaintext.
 
 ```python
-# 간략화
+# simplified
 h = f[24:32]; pn = bytes([h[7], h[6], h[5], h[4], h[1], h[0]])
 nonce = b"\x00" + f[10:16] + pn                   # 00 | A2 | PN
-aad = b"\x08\x02" + f[4:22] + b"\x00\x00"        # FC(Protected 비트 제거) | A1 A2 A3 | SC=0
+aad = b"\x08\x02" + f[4:22] + b"\x00\x00"        # FC (Protected bit cleared) | A1 A2 A3 | SC=0
 pt = AESCCM(k, tag_length=8).decrypt(nonce, f[32:], aad)
 ```
 
@@ -46,24 +46,24 @@ guest group epoch to trust = 2
 ENT_G token = 4a9e23
 ```
 
-preliminary marker는 제출해 봤는데 오답이었다. 여기까지 `sherlockd{2f0c7d_4a9e23_<?>_<?>}gdg`.
+I submitted the preliminary marker and it was wrong. So far: `sherlockd{2f0c7d_4a9e23_<?>_<?>}gdg`.
 
-#### 2. 게스트 핸드셰이크
+#### 2. The guest handshake
 
-`hashcat -m 22000`은 `Salt-value exception`으로 멈춘다. `module_22000.c`가 `key_information & 3`이 1~3이 아니면 거부하는데 파일 값이 `0x0108`이다. EAPOL 바이트는 그대로 두고 keyver만 2로 쓴 mode 2500 hccapx로 GPU는 돌렸지만, 26^8개 마스크는 530~570 kH/s로 101~109시간이었다.
+`hashcat -m 22000` stops with a `Salt-value exception`. `module_22000.c` rejects `key_information & 3` unless it is 1–3, but the file value is `0x0108`. I left the EAPOL bytes untouched and wrote only keyver 2 into a mode 2500 hccapx and ran the GPU, but the 26^8 mask came to 101–109 hours at 530–570 kH/s.
 
-#### 3. 생성기 재현
+#### 3. Reproducing the generator
 
-돌파구는 [Ticketmaster](../ticketmaster/) 플래그였다. 그 hex 24자리 `2f0c7d4a9e236c5f2e02de77`를 6자씩 자르면 앞 두 개가 ENT_U, ENT_G와 똑같다. 12 hex가 우연히 맞을 리는 없으니 두 문제가 같은 생성기에서 나온 듯.
+The breakthrough was the [Ticketmaster](../ticketmaster/) flag. Splitting its 24 hex characters `2f0c7d4a9e236c5f2e02de77` into sixes, the first two match ENT_U and ENT_G. Twelve hex digits matching by chance is impossible, so both challenges came from the same generator.
 
-생성기는 Python `random.Random(20261109)`였다. `getrandbits(8)` 스트림으로 보면 0~11번이 이 문제의 네 조각, 60~155번이 Ent PMK 3개, 300번 근처와 535번 근처가 nonce들이다. 526번부터 `rng.choice(string.ascii_lowercase)`를 8번 부르면 `corp-<redacted>-26`이 나오고, PBKDF2한 PMK가 `:02`(#25)와 `:03`(#30) M2 MIC에 모두 맞았다. 크랙은 필요 없었다. 다만 마지막 두 조각의 순서는 몰라서 게스트 트래픽도 풀었다.
+The generator was Python `random.Random(20261109)`. In the `getrandbits(8)` stream, indices 0–11 are this challenge's four pieces, 60–155 are the three Ent PMKs, and around 300 and 535 are nonces. From index 526, calling `rng.choice(string.ascii_lowercase)` eight times gives `corp-<redacted>-26`, and the PBKDF2'd PMK matched both the `:02` (#25) and `:03` (#30) M2 MICs. Cracking was unnecessary. But I didn't know the order of the last two pieces, so I decrypted the guest traffic too.
 
-#### 4. 게스트 epoch
+#### 4. The guest epoch
 
-`:03` AP는 핸드셰이크 뒤 그룹 메시지 6개를 보낸다. MIC가 맞고, 키가 unwrap되고, replay counter가 마지막으로 받은 값보다 클 때만 새 epoch로 셌다.
+The `:03` AP sends six group messages after the handshake. I counted a new epoch only when the MIC was valid, the key unwrapped, and the replay counter was greater than the last received value.
 
 ```python
-# 간략화
+# simplified
 fresh = rc > last_rc
 if kdl:
     try: gtk = aes_key_unwrap(kek, bytes(e[99:99 + kdl]))
@@ -81,11 +81,11 @@ append the last two tokens as GST_U then GST_G.
 GST_G token = 02de77
 ```
 
-#39는 #36을 바이트 그대로 재전송한 프레임이라 epoch가 아니다. 브로드캐스트 평문에 epoch 번호가 적혀 있어 헷갈릴 일은 없었다. ENT_U, ENT_G, GST_U, epoch 2의 GST_G 순으로 붙이면 3단계의 hex와 같다.
+#39 is a byte-for-byte retransmission of #36, so it isn't a new epoch. The broadcast plaintext carries the epoch number, so there was no confusion. Joining ENT_U, ENT_G, GST_U, and GST_G from epoch 2 gives the same hex as stage three.
 
-#### 삽질
+#### Dead ends
 
-8글자는 사전 단어, rockyou의 `^[a-z]{8}$`, 홈즈 소설 단어, 두 단어 조합까지 돌렸지만 없었다. Python `random` 시드도 0~8,000,000까지 훑었는데 진짜 시드 20,261,109는 범위 밖이었다. 키 없이 게스트 평문을 얻는 길과 채움 트래픽 속 숨은 데이터도 허탕이었다.
+I tried 8-letter dictionary words, rockyou's `^[a-z]{8}$`, words from the Holmes stories, and two-word combinations — nothing. I also swept Python `random` seeds from 0 to 8,000,000; the real seed 20,261,109 was out of range. Getting the guest plaintext without the key, and hidden data in the filler traffic, were also dead ends.
 
 <br>
 

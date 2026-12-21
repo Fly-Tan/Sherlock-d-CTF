@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [OSINT] The Quiet Correspondent
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | OSINT | 100 | 2026-12-20 15:32 KST |
 
@@ -14,16 +14,16 @@
 
 ### Analysis
 
-osint.zip에는 README.md와 같은 내용의 instructions.pdf만 있었다. 출제용 가상 인물 "C."의 흔적을 웹에서 모아 진술 네 개를 각각 한 단어로 풀고, 마지막 방에서 단어 두 개를 더 받는 구조다. 페르소나 계정은 GitHub, X, YouTube에 같은 날(2026-09-19) 만들어져 있어서 진짜 단서와 잡음을 구분하는 기준이 됐다.
+`osint.zip` contained only `README.md` and `instructions.pdf` with the same content. The task is to gather traces of the fictional author persona "C." on the web, solve each of four statements into one word, then get two more words in the last room. The persona accounts were created on the same day (2026-09-19) on GitHub, X, and YouTube, which gave me a way to tell real clues from noise.
 
 <br>
 
 ### Solve
 
-1. 진술 I. "public workbench"는 GitHub다. `quiet-correspondent/case-file-1919` README의 숫자 22-5-12-12-21-13을 A1Z26으로 읽으면 VELLUM이다.
-2. 진술 II. README가 가리킨 X 계정 `lensman_ii`의 고정 트윗 이미지에 취소선 단어 Quiet Unsent Ink Letters Lies가 있다. 첫 글자를 모으면 QUILL이다.
-3. 진술 III. "Mr Matchie" 문구를 검색하다 YouTube `@wire-room-1919`의 14초 영상에 닿았다. 700Hz 단음 모스이고 단위는 120ms였다. `.--. .... --- ... .--. .... --- .-.`은 PHOSPHOR다.
-4. 진술 IV. 같은 영상 설명에 암호문 MIJRVM과 규칙이 있다. 키는 첫 지하철이 강 밑을 지난 곳의 이름(crossing)이고 A=0, 뒤로 걷는다. 링크된 rooms.gdgrvce.club/the-crossing/ 파노라마가 Tower Bridge였다. 키 TOWERB를 빼면 TUNNEL이다.
+1. Statement I. "public workbench" is GitHub. Reading the numbers 22-5-12-12-21-13 in the `quiet-correspondent/case-file-1919` README as A1Z26 gives VELLUM.
+2. Statement II. The pinned tweet image of the X account `lensman_ii`, pointed to by the README, has the struck-through words Quiet Unsent Ink Letters Lies. Taking the first letters gives QUILL.
+3. Statement III. Searching for the phrase "Mr Matchie" led me to a 14-second video on YouTube `@wire-room-1919`. It was 700 Hz single-tone Morse with a 120 ms unit. `.--. .... --- ... .--. .... --- .-.` is PHOSPHOR.
+4. Statement IV. The same video description contains the ciphertext MIJRVM and the rule. The key is the name of the crossing where the first underground railway passed under the river, with A=0, walking backwards. The linked panorama at `rooms.gdgrvce.club/the-crossing/` was Tower Bridge. Subtracting the key TOWERB gives TUNNEL.
 
 ```python
 def vig(c, k, sign=-1):
@@ -38,13 +38,13 @@ def vig(c, k, sign=-1):
 # vig("MIJRVM", "TOWERB") -> TUNNEL
 ```
 
-Tower Subway에서 따온 TOWERS를 넣으면 TUNNEU라는 엉뚱한 단어가 나온다. 파노라마가 Tower Bridge라서 TOWERB로 바꾸니 TUNNEL이 됐고, 나중에 산 힌트 1("The plate on the wall outranks the number over the door")도 이 해석과 맞았다. 힌트 2는 서체 규칙이었다. 진술 네 단어에만 E→3, I→1, O→0, T→7을 적용하고 전부 소문자로 밑줄로 잇는다.
+Using TOWERS, taken from the Tower Subway, gives the nonsense word TUNNEU. Because the panorama was Tower Bridge I switched to TOWERB and got TUNNEL; hint 1, which I bought later ("The plate on the wall outranks the number over the door"), also matched this reading. Hint 2 was the typeface rule: apply E→3, I→1, O→0, T→7 only to the four statement words, lowercase everything, and join them with underscores.
 
-lodge는 대회 공식 Discord에 나중에 추가된 Mr Matchie 봇이었다. `/verify`에 영상 설명에 나온 key `treat time`을 넣자 마지막 방 페이지로 안내했고, 거기 양식에 진술 네 개를 넣으니 "THE LAST ROOM" 시트 PDF를 줬다. 다섯째 단어는 "read it from the sheet's own edge"라고만 돼 있고 페이지 안에는 없다. 가장자리를 파일 이름으로 읽은 것 같음. 시트 파일 이름 `l3v3l`을 그대로 썼다. 여섯째는 그 단어를 Atbash한 뒤 22칸 민다. l은 o를 거쳐 k, v는 e를 거쳐 a가 되고 숫자는 그대로라 `k3a3k`다.
+The lodge was the Mr Matchie bot added later to the competition's official Discord. Entering the key `treat time` from the video description into `/verify` directed me to the last-room page; filling in the four statements there produced the "THE LAST ROOM" sheet PDF. The fifth word was only described as "read it from the sheet's own edge" and wasn't inside the page. I figured the edge was to be read as the filename, so I used the sheet's filename `l3v3l` as-is. The sixth is that word Atbash'd and then shifted 22 places: l → o → k, v → e → a, with the digits unchanged, giving `k3a3k`.
 
-#### 삽질
+#### Dead ends
 
-lensman 스레드가 말한 공개 플레이리스트(song-shelf)는 끝까지 못 찾았다. 원래 경로는 그쪽이었던 것 같음. 시트를 받기 전에 다섯째, 여섯째 단어를 추측으로 8번 넣었다가 모두 틀렸다.
+I never found the public playlist (song-shelf) mentioned in the lensman thread. That was probably the intended path. Before getting the sheet I made 8 guesses for the fifth and sixth words and all were wrong.
 
 <br>
 

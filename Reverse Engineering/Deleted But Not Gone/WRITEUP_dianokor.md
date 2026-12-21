@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [Reverse Engineering] Deleted But Not Gone
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | Reverse Engineering | 50 | 2026-12-20 14:11 KST |
 
@@ -14,9 +14,9 @@
 
 ### Analysis
 
-제목과 "history"에서 git 히스토리 문제라는 게 보였다. 시도 횟수가 2번으로 제한돼 있어서 미끼를 확실히 걸러야 했다.
+The title and "history" made it clear this was a git-history challenge. The number of attempts was limited to two, so I had to filter out the decoys with certainty.
 
-저장소를 mirror로 클론했다. ref는 main 하나, 객체 46개가 전부 도달 가능했고 태그, PR, 포크는 없었다. 숨은 ref나 고아 객체를 찾는 문제는 아니었다.
+I cloned the repository as a mirror. There was only one ref, main, all 46 objects reachable, and no tags, PRs, or forks. This was not a hidden-ref or orphan-object challenge.
 
 ```bash
 git clone --mirror https://github.com/jacklachan/baker-street-casebook
@@ -26,15 +26,15 @@ git clone --mirror https://github.com/jacklachan/baker-street-casebook
 
 ### Solve
 
-현재 파일과 히스토리에 플래그 모양 문자열이 여러 개 있었다. 전부 미끼였다.
+There were several flag-shaped strings in both the current files and the history. All of them were decoys.
 
 - flag.txt: `st0p_gr3pp1ng_st4rt_d1gg1ng` ("You really thought...")
 - notes/clues.md: `h1dd3n_1n_pl41n_s1ght` ("Probably nonsense")
-- 테스트 코드: `4lw4ys_ch3ck_th3_t3sts` ("NOT the flag")
-- routes 주석: `th3_bu7l3r_d1d_1t`
-- README 주석: `w3lc0m3_t0_th3_c4s3b00k`
+- test code: `4lw4ys_ch3ck_th3_t3sts` ("NOT the flag")
+- routes comment: `th3_bu7l3r_d1d_1t`
+- README comment: `w3lc0m3_t0_th3_c4s3b00k`
 
-진짜는 커밋 diff에 있었다. Watson이 올린 efdbbd8 "debug: add temp token" 커밋이 config/debug.py에 DEBUG_TOKEN을 추가했고, 그 값이 플래그였다. 다음 커밋 74c065b에서 지워졌다. 제목과도, flag.txt 미끼가 흘린 "committing things he later regrets"와도 맞는다.
+The real one was in a commit diff. Watson's commit efdbbd8 "debug: add temp token" added DEBUG_TOKEN to `config/debug.py`, and that value was the flag. It was removed in the next commit, 74c065b. This fits the title and the flag.txt decoy's hint about "committing things he later regrets".
 
 <br>
 

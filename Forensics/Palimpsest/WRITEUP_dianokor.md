@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [Forensics] Palimpsest
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | Forensics | 100 | 2026-12-20 14:29 KST |
 
@@ -13,28 +13,28 @@
 
 ### Analysis
 
-노트북 네 대(alice, bob, carol, dave)의 pcap 4개다. 각자 난독화된 클라이언트 JS를 받은 뒤 WebSocket `/doc/incident-note`에 붙는다(permessage-deflate). 클라이언트가 보내는 건 join 하나뿐이고 나머지는 서버가 보낸 편집 스트림이다.
+Four pcaps from four laptops (alice, bob, carol, dave). Each received an obfuscated client JS then connected to WebSocket `/doc/incident-note` (permessage-deflate). The only thing the client sends is a join; everything else is an edit stream sent by the server.
 
-네 캡처의 서버→클라이언트 바이트 스트림은 hello 프레임 이후 완전히 같았다. 겹치는 구간 차이가 0이라 오프셋을 맞춰 합치면 서로 빠진 패킷을 메울 수 있다.
+The server-to-client byte streams in all four captures were completely identical after the hello frame. The overlapping regions had zero difference, so aligning the offsets and merging them filled in each other's dropped packets.
 
-메시지 종류는 셋이다. type1은 편집 op(insert, delete, toggle)이고 글자는 암호화돼 있다. type2는 snap(32바이트 sha256과 라벨), type3은 presence다. 중간에 텍스트 'codec' 메시지가 와서 복호 함수를 통째로 바꾼다. 키스트림은 SHA256(현재 render() || lam)으로 체인이 걸려 있어서 op를 처음부터 순서대로 다 적용해야만 풀린다.
+There are three message types. type1 is an edit op (insert, delete, toggle) with encrypted characters. type2 is a snap (32-byte sha256 and a label). type3 is presence. A text 'codec' message arrives mid-stream and changes the decryption function wholesale. The keystream is chained as SHA256(current render() || lam), so ops must be applied in order from the beginning to decrypt.
 
 <br>
 
 ### Solve
 
-복호를 다시 짜는 대신 실제 클라이언트 JS를 node vm에서 돌리고 가짜 WebSocket으로 병합 스트림을 먹였다. codec v2 전환은 render 2111이고 op는 4000개였다.
+Rather than reimplement the decryption, I ran the actual client JS in node vm and fed the merged stream to a fake WebSocket. The codec v2 switch was at render 2111, with 4000 ops.
 
-마지막 snap 'checkpoint: saved by alice'의 해시는 render 3121 상태의 sha256과 정확히 일치했다. 일치하는 상태는 이것 하나다. 최종 상태에는 vault 섹션이 아예 없었다.
+The hash of the final snap 'checkpoint: saved by alice' matched exactly the sha256 of the render 3121 state. This was the only matching state. The final state had no vault section at all.
 
-체크포인트 시점 vault에는 이런 메모가 있다.
+At the checkpoint, the vault contained this memo:
 
 ```text
 [vault memo] sealed = aes-128-gcm(nonce = first 12 bytes); key = sha256(the passphrase erased last)[:16]
 sealed: OqHr3m2k...
 ```
 
-passphrase 줄은 이미 지워진 상태다. 히스토리에서 passphrase와 sealed 값을 모두 모아 서로 맞춰 봤다.
+The passphrase line had already been erased. I gathered all passphrases and sealed values from the history and tried matching them against each other.
 
 ```python
 for s, si in seals.items():
@@ -48,7 +48,7 @@ for s, si in seals.items():
             pass
 ```
 
-sealed 3개가 각자 다른 passphrase로 열리고 셋 다 플래그 모양이다. 체크포인트(3121)에 있던 sealed를 연 것은 체크포인트 직전(3117)에 지워진 passphrase(`<redacted>`)였고, 이게 정답이다. 나머지 둘은 체크포인트 앞과 뒤의 미끼였다.
+Three sealed values opened with three different passphrases and all three looked like flags. The one that was present at checkpoint (3121) opened with the passphrase erased just before the checkpoint (3117) (`<redacted>`), and that was the answer. The other two were decoys before and after the checkpoint.
 
 <br>
 

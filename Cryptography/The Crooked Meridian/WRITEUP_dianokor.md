@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [Cryptography] The Crooked Meridian
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | Cryptography | 100 | 2026-12-20 14:17 KST |
 
@@ -13,15 +13,15 @@
 
 ### Analysis
 
-evidence.json과 instrument-notes.txt를 받았다. 설명 숫자가 그대로 구조였다. 고장 난 관측값 9개, 교정 후에만 열리는 cabinet, 지워진 모듈러스, 트레이 6개 중 진짜 4개, 영수증 중 진짜 6개. 단계마다 가짜를 골라내며 열쇠를 하나씩 얻는다.
+We received `evidence.json` and `instrument-notes.txt`. The numbers in the description were literally the structure: nine faulty observations, a cabinet that opens only after calibration, an erased modulus, four genuine trays out of six, six genuine receipts out of all the receipts. At each stage you filter out the fakes and obtain one key.
 
 <br>
 
 ### Solve
 
-#### 1. 교정과 cabinet
+#### 1. Calibration and the cabinet
 
-교정점 64개는 (x, reading) 쌍이고, reading은 3차/2차 유리함수를 mod p로 계산한 값이다. "분수는 실수가 아니다"가 이 뜻이었다. 분모를 넘기면 계수에 대해 선형이 되므로 점 7개로 만든 행렬식은 p의 배수다. 무작위 7점 행렬식 여러 개의 GCD에서 384비트 소수 p가 나왔다.
+The 64 calibration points are (x, reading) pairs, where reading is a cubic/quadratic rational function over mod p. "A fraction is not a real number" was the hint. Cross-multiplying makes the determinant linear in the coefficients, so a determinant built from 7 points is a multiple of p. Taking the GCD of several random 7-point determinants recovered the 384-bit prime p.
 
 ```python
 def row(x, y):
@@ -30,17 +30,17 @@ S = random.sample(range(len(pts)), 7)
 d = int(fmpz_mat([row(*pts[i]) for i in S]).det())   # gcd(d_i, d_j) -> p
 ```
 
-p를 알면 점 6개로 계수를 풀고 나머지 점이 맞는지 세는 RANSAC을 돌린다. 55개가 맞았고 불량 관측소는 0, 3, 10, 18, 19, 20, 35, 47, 55번 9곳이었다. 계수 바이트를 sha256해 AES-GCM으로 cabinet을 열었다.
+Once p is known, run RANSAC: solve the coefficients from 6 points and count how many other points fit. 55 matched; the faulty stations were 0, 3, 10, 18, 19, 20, 35, 47, 55 — nine in all. Hashing the coefficient bytes with sha256 and opening the cabinet with AES-GCM.
 
-#### 2. 지워진 모듈러스
+#### 2. The erased modulus
 
-cabinet JSON에는 manifest M과 audit 영수증들이 있다. 영수증이 N의 배수에 작은 값이 더해진 꼴이라 SDA(simultaneous Diophantine approximation) 격자를 LLL로 줄여 2048비트 N을 복구했다. 영수증을 하나씩 빼며 돌렸고 2번이 가짜였다. stamp_depth는 e=3이다.
+The cabinet JSON contains a manifest M and audit receipts. Each receipt is a multiple of N plus a small value, so I reduced a simultaneous Diophantine approximation (SDA) lattice with LLL to recover the 2048-bit N. I ran it removing receipts one at a time; number 2 was fake. stamp_depth gives e=3.
 
-#### 3. 트레이와 verdict
+#### 3. The trays and the verdict
 
-각 트레이는 박스 (A, B, C)와 stamp s를 갖고, s = (A u² + B u + C + d)³ mod N, u³ = origin 관계다. d는 작은 drift 값이다. Z_N[α]/(α³ - origin)에서 norm을 취해 d에 대한 일변수 다항식을 만들고 Coppersmith로 작은 근 d를 찾았다. d를 넣은 뒤 u³ - origin과의 다항식 GCD로 u를 얻는다.
+Each tray has a box (A, B, C) and a stamp s, with s = (A u² + B u + C + d)³ mod N and u³ = origin. d is a small drift. Taking the norm in Z_N[α]/(α³ − origin) gives a univariate polynomial in d, and Coppersmith found the small root d. After substituting d, a polynomial GCD with u³ − origin gives u.
 
-트레이 1, 3, 4, 5가 같은 u를 냈고 u³ = origin도 맞았다. 0번과 2번이 가짜 스탬프다. u로 키를 만들어 verdict를 AES-GCM으로 복호했다.
+Trays 1, 3, 4, 5 produced the same u, and u³ = origin held. Trays 0 and 2 had fake stamps. I built the key from u and decrypted the verdict with AES-GCM.
 
 <br>
 

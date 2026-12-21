@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [OSINT] The Doctor's Confession
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | OSINT | 50 | 2026-12-20 16:19 KST |
 
@@ -16,23 +16,23 @@
 
 ### Analysis
 
-첨부 파일은 없다. "옛 성벽이 길을 좁히는 코너", "너무 빨리 들어가 방벽부터 닿음", "그 자리에서 그 말을 한 사람이 처음이 아니다"를 묶으면 2019 F1 아제르바이잔 GP 예선 Q2가 떠오른다. 바쿠 시가지 서킷 8번 코너(구시가 성벽 구간)에서 르클레르가 벽에 박고 무전으로 "I am stupid"라고 했고, 같은 예선에서 쿠비차도 같은 자리에 먼저 사고를 냈다.
+There is no attachment. Putting together "the corner where old walls squeeze the road", "going in too fast and hitting the barrier first", and "you aren't the first to say those words in that very spot" points to Q2 of the 2019 F1 Azerbaijan GP. At turn 8 of the Baku City Circuit (the old-city wall section) Leclerc hit the wall and said "I am stupid" over the radio, and in the same qualifying session Kubica had already crashed at that same spot.
 
-장소는 금방 정했지만 좌표 소수 넷째 자리가 문제였다.
+I identified the location quickly, but the fourth decimal place of the coordinates was the problem.
 
 <br>
 
 ### Solve
 
-8번 코너 꼭짓점(GeoJSON 트랙 선, OSM의 Aziz Aliyev 거리 굽은 점)은 위도 40.3687과 40.3688 경계에 걸쳐 있었다. 둘 다 넣어 봤는데 오답이었다. 코너 기하가 아니라 출제자가 찍은 "그 자리" 핀을 찾아야 하는 것 같았음.
+The apex of turn 8 (the GeoJSON track line, the bend at Aziz Aliyev Street in OSM) straddled latitude 40.3687 and 40.3688. I tried both and both were wrong. It seemed I needed to find the "that very spot" pin the author had placed, rather than the corner geometry.
 
-팬들이 구글 지도에 등록한 장난 장소들을 뒤졌다. 결국 `I am stewpid`라는 팬 등록 장소(지금은 구글 지도에서 지워짐)를 업체 목록 사이트 cybo.com에서 찾았고, 거기 남은 좌표가 `40.36879, 49.83712`였다.
+I went through joke locations fans had added to Google Maps. Eventually I found a fan-added place called `I am stewpid` (now removed from Google Maps) on the business-listing site cybo.com; the coordinates left there were `40.36879, 49.83712`.
 
-소수 넷째 자리로 반올림해 `40.3688,49.8371`을 냈고 정답이었다.
+I rounded to four decimal places, submitted `40.3688,49.8371`, and it was correct.
 
-#### 삽질
+#### Dead ends
 
-8번 코너 꼭짓점, 성문(Qosa Qala), 위키 좌표, 다른 장난 핀('favourite wall' 등), 15번 코너, 영화 촬영지까지 40개 넘게 넣었다가 전부 틀렸다. 대회 측이 기준으로 삼은 건 지도 위 특정 핀이었던 것 같음.
+I submitted more than 40 guesses — the turn 8 apex, the city gate (Qosa Qala), Wikipedia coordinates, other joke pins ('favourite wall' and such), turn 15, and film locations — and all were wrong. It seems the organizers used a specific pin on the map as their reference.
 
 <br>
 

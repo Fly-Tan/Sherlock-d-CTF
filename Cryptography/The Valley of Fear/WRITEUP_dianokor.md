@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [Cryptography] The Valley of Fear
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | Cryptography | 100 | 2026-12-20 17:52 KST |
 
@@ -13,19 +13,19 @@
 
 ### Analysis
 
-Letter.docx와 180쪽짜리 The_Valley_of_Fear.pdf를 받았다.
+We received `Letter.docx` and a 180-page `The_Valley_of_Fear.pdf`.
 
-PDF 본문에서 Moriarty는 16번 나오고, 그중 몇 곳 뒤에 괄호로 감싼 인코딩 문자열이 붙어 있다. 대부분 미끼다. 첫 등장 뒤 base64는 "The first instance is never the one!"로 시작하고, 20쪽의 Base58은 "So close! Almost there, but not this one ;)"이다.
+In the PDF text, Moriarty appears 16 times, and after a few of these there is a parenthesised encoded string. Most are decoys. The base64 after the first appearance begins "The first instance is never the one!", and the Base58 on page 20 says "So close! Almost there, but not this one ;)".
 
-docx는 "My dear Watson"으로 시작하는 편지인데 문장 중간중간에 `{1731723NFHDJS}` 같은 중괄호 조각이 끼어 있다.
+The docx is a letter beginning "My dear Watson", with brace-delimited fragments like `{1731723NFHDJS}` inserted between sentences.
 
 <br>
 
 ### Solve
 
-마지막 등장(179쪽) 뒤의 `(RVtX7iWp)`를 Base58로 풀면 `12 4 5`가 나온다.
+Decoding the `(RVtX7iWp)` after the last appearance (page 179) with Base58 gives `12 4 5`.
 
-뒤의 4와 5를 docx의 4번째 `{`, 그 뒤 5글자로 읽었다. 4번째 중괄호는 `{1,:RNN87HDGDJEJDK }`이고 앞 5글자 `1,:RN`을 ASCII85로 풀면 `221B`다. 12가 무엇을 가리키는지는 확인하지 못했다.
+I read the 4 and 5 as the 4th `{` in the docx and the 5 characters after it. The 4th brace is `{1,:RNN87HDGDJEJDK }`, and decoding the first 5 characters `1,:RN` with ASCII85 gives `221B`. I could not confirm what the 12 pointed to.
 
 <br>
 

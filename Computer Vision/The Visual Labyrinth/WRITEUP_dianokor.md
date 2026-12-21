@@ -1,6 +1,6 @@
 # Sherlock'd 2026 Quals - [Computer Vision] The Visual Labyrinth
 
-| 분야 | 점수(최종) | 풀이 |
+| Field | Score (final) | Solved |
 |---|---|---|
 | Computer Vision | 100 | 2026-12-20 22:09 KST |
 
@@ -14,17 +14,17 @@
 
 ### Analysis
 
-웹 터미널에서 증거 이미지를 내려받아 로컬에서 분석하는 문제다. 두 단계로 돼 있다. 이미지에서 관문 키를 복원하는 단계와, 계속 바뀌는 미끼 아카이브에서 진짜 기록을 골라내는 단계다.
+This is a challenge where you download evidence images from a web terminal and analyse them locally. It has two stages: recovering the gateway key from the images, and picking the genuine records out of the constantly changing decoy archive.
 
-이 문제는 풀이 기록이 거의 남지 않아서 아는 만큼만 적는다.
+Very few solve notes survive for this challenge, so I've written only what I know.
 
 <br>
 
 ### Solve
 
-1. 터미널에서 받은 증거 이미지에서 관문 키를 복원해 터미널에 넣었다.
-2. 설명대로 바뀌는 미끼 아카이브에서 진짜 기록을 골라 vault를 열었다.
-3. vault를 열면 터미널이 `sherlockdgdg{...}` 꼴의 내부 답도 보여 준다. 이건 CTFd 플래그가 아니었다. 같은 화면의 CTFd 제출용 플래그 요소에 `sherlockd{...}gdg` 형식의 값이 따로 있었고, 그게 정답이었다.
+1. I recovered the gateway key from the evidence image downloaded from the terminal and entered it into the terminal.
+2. As described, I picked the genuine records out of the shifting decoy archive and opened the vault.
+3. Opening the vault made the terminal show an internal answer of the form `sherlockdgdg{...}`. That was not the CTFd flag. On the same screen there was a separate element with a `sherlockd{...}gdg` value for CTFd submission, and that was the correct answer.
 
 <br>
 
