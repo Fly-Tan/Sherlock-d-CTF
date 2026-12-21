@@ -12,6 +12,7 @@ Additional resources:
 | Challenge | Flag | Writeup |
 |---|---|---|
 | Forensics / The Withdrawn Enclosure | `sherlockdgdg{struck_from_the_record_not_the_file}` | [WRITEUP.md](Forensics/The%20Withdrawn%20Enclosure/WRITEUP.md) |
+| Cryptography / The Crooked Meridian | `sherlockdgdg{9_b3nt_l1n3s_2_f4ls3_st4mps_e64dc2e180f08f81f9fddd2cc532bdab}` | [WRITEUP.md](Cryptography/The%20Crooked%20Meridian/WRITEUP.md) |
 | Reverse Engineering / The Fourth Clock | `sherlockdgdg{4_cl0cks_1_sp00l__1cc7fb5f5684f3ffff7dd76efa178044}` | [WRITEUP.md](Reverse%20Engineering/The%20Fourth%20Clock/WRITEUP.md) |
 | Miscellaneous / The Resurfaced Case | — | [WRITEUP.md](Miscellaneous/The%20Resurfaced%20Case/WRITEUP.md) |
 | Web / The Game is A Foot ! | — | [WRITEUP.md](Web%20Exploitation/The%20Game%20is%20A%20Foot%20!/WRITEUP.md) |
