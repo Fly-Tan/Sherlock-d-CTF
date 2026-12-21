@@ -1,3 +1,5 @@
+> **SUPERSEDED — this is a historical progress note.** The challenge is solved: see [`WRITEUP_dianokor.md`](WRITEUP_dianokor.md) for the full attack chain and the real flag `sherlockd{ordered_phases_leave_no_shadow_7d9a5}gdg`. This file is kept only to record the dead ends and partial analysis.
+
 # The Hollow Loom — NOT SOLVED (progress writeup)
 
 - **Category:** Miscellaneous

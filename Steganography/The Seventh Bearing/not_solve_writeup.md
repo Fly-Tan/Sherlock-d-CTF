@@ -1,3 +1,5 @@
+> **SUPERSEDED — this is a historical progress note.** The challenge is solved: see [`WRITEUP_dianokor.md`](WRITEUP_dianokor.md) for the full attack chain and the real flag `sherlockdgdg{tw0_pl4t3s_0n3_s1gn4l_7c91}`. This file is kept only to record the dead ends and partial analysis.
+
 # The Seventh Bearing — NOT SOLVED (progress writeup)
 
 - **Category:** Steganography

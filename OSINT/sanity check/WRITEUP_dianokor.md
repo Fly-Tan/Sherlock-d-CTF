@@ -20,7 +20,7 @@ A warm-up challenge with essentially no description. While hunting for the Insan
 
 In the source of the `/rules` page, seven nested divs sit inside a `hidden` div, and the flag is in an HTML comment at the innermost level. Nothing is visible on screen; it can only be seen with view-source.
 
-At first I thought this value was the answer to [Insanity Check](../insanity-check/) and submitted it there, which was wrong. Submitting it to this challenge, which was newly posted at the same time, was correct.
+At first I thought this value was the answer to [Insanity Check](../Insanity%20Check/README.md) and submitted it there, which was wrong. Submitting it to this challenge, which was newly posted at the same time, was correct.
 
 <br>
 

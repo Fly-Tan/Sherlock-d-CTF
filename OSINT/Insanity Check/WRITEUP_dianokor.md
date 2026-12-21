@@ -28,7 +28,7 @@ I submitted the message as-is, without the gdg suffix, and it was accepted.
 
 #### Dead ends
 
-I dug through the numbers I got from the bot, the bit planes of the safehouse image, DNS TXT records, and even similarly named GitHub accounts — all dead ends. `{3347447927}`, `{p}`, and `{o}` were wrong. I also tried the hidden comment on the competition's `/rules` page here; that was wrong too, and that value was the answer to the [sanity check](../sanity-check/) posted at the same time.
+I dug through the numbers I got from the bot, the bit planes of the safehouse image, DNS TXT records, and even similarly named GitHub accounts — all dead ends. `{3347447927}`, `{p}`, and `{o}` were wrong. I also tried the hidden comment on the competition's `/rules` page here; that was wrong too, and that value was the answer to the [sanity check](../sanity%20check/README.md) posted at the same time.
 
 <br>
 

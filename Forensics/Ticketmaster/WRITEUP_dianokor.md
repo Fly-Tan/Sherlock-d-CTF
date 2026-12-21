@@ -44,7 +44,7 @@ plain = zlib.decompress(b''.join(data[i] for i in range(n)))   # simplified
 
 The accepted combination was 50010 (0–538), 50015 (539–916), 50013 (917–1512), 50014 first PUT (1513–1957), 50012 1-RTT resend (1958–2599), and 50014 second PUT (2600–3111). Only this combination had a valid gzip CRC, and `vault/flag.txt` inside the tar held the flag.
 
-The trailing 24 hex characters of the flag are the four pieces of the [Four Way Split](../four-way-split/) answer joined (2f0c7d, 4a9e23, 6c5f2e, 02de77). Both challenges' values came from the same `random.Random(20261109)` generator, and Four Way Split used that fact to reproduce the guest PSK.
+The trailing 24 hex characters of the flag are the four pieces of the [Four Way Split](../Four%20Way%20Split/README.md) answer joined (2f0c7d, 4a9e23, 6c5f2e, 02de77). Both challenges' values came from the same `random.Random(20261109)` generator, and Four Way Split used that fact to reproduce the guest PSK.
 
 #### Dead ends
 

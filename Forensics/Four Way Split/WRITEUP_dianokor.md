@@ -54,7 +54,7 @@ I submitted the preliminary marker and it was wrong. So far: `sherlockd{2f0c7d_4
 
 #### 3. Reproducing the generator
 
-The breakthrough was the [Ticketmaster](../ticketmaster/) flag. Splitting its 24 hex characters `2f0c7d4a9e236c5f2e02de77` into sixes, the first two match ENT_U and ENT_G. Twelve hex digits matching by chance is impossible, so both challenges came from the same generator.
+The breakthrough was the [Ticketmaster](../Ticketmaster/README.md) flag. Splitting its 24 hex characters `2f0c7d4a9e236c5f2e02de77` into sixes, the first two match ENT_U and ENT_G. Twelve hex digits matching by chance is impossible, so both challenges came from the same generator.
 
 The generator was Python `random.Random(20261109)`. In the `getrandbits(8)` stream, indices 0–11 are this challenge's four pieces, 60–155 are the three Ent PMKs, and around 300 and 535 are nonces. From index 526, calling `rng.choice(string.ascii_lowercase)` eight times gives `corp-<redacted>-26`, and the PBKDF2'd PMK matched both the `:02` (#25) and `:03` (#30) M2 MICs. Cracking was unnecessary. But I didn't know the order of the last two pieces, so I decrypted the guest traffic too.
 

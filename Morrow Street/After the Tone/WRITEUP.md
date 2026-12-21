@@ -3,10 +3,10 @@
 ## Flag
 
 ```
-sherlocked{STILL_HERE_6V4PK}
+sherlocked{STILL_HERE_6V4PK}gdg
 ```
 
-The receipt literally reads `Receipt: sherlocked{STILL_HERE_6V4PK}gdg`; the trailing `gdg` is the submission suffix, not part of the flag body.
+The receipt literally reads `Receipt: sherlocked{STILL_HERE_6V4PK}gdg`. The `gdg` suffix is part of the accepted submission value (the flag body is `sherlocked{STILL_HERE_6V4PK}`); the v2 receipt spelling with the suffix is the one that was accepted on the platform.
 
 ## What the file is
 

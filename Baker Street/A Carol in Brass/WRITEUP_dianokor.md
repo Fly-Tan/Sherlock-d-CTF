@@ -12,7 +12,7 @@
 
 ### Analysis
 
-This is a sequel to [The Silent Porter](../the-silent-porter/), so I used the route `RWRGRRGGWGGRGW` found in the previous challenge as-is. The six windows pointed to `BELFRY` at the end, so this stage is the bell tower.
+This is a sequel to [The Silent Porter](../The%20Silent%20Porter/README.md), so I used the route `RWRGRRGGWGGRGW` found in the previous challenge as-is. The six windows pointed to `BELFRY` at the end, so this stage is the bell tower.
 
 The handout is `READ_ME.txt` and `carol.jar`, which contains `Carol.class` and `score.bin` (1,792 bytes). The useful parts of the README are:
 

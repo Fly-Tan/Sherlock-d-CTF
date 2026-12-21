@@ -12,7 +12,7 @@ Additional resources:
 
 | Challenge | Flag | Writeup |
 |---|---|---|
-| Morrow Street / After the Tone | `sherlocked{STILL_HERE_6V4PK}` | [WRITEUP.md](Morrow%20Street/After%20the%20Tone/WRITEUP.md) |
+| Morrow Street / After the Tone | `sherlocked{STILL_HERE_6V4PK}gdg` | [WRITEUP.md](Morrow%20Street/After%20the%20Tone/WRITEUP.md) |
 | Baker Street / The Silent Porter | `sherlocked{RWRGRRGGWGGRGW}gdg` | [WRITEUP.md](Baker%20Street/The%20Silent%20Porter/WRITEUP.md) |
 | Baker Street / A Carol in Brass | `sherlocked{THEANGELISHOLLOWR8NJ6W4C}gdg` | [WRITEUP.md](Baker%20Street/A%20Carol%20in%20Brass/WRITEUP.md) |
 | Computer Vision / The Visual Labyrinth | `sherlockd{v1su4l_l4byr1nth_cf0ee8c13633649cee02}gdg` | [WRITEUP.md](Computer%20Vision/The%20Visual%20Labyrinth/WRITEUP.md) |
@@ -24,9 +24,9 @@ Additional resources:
 | Forensics / The Withdrawn Enclosure | `sherlockdgdg{struck_from_the_record_not_the_file}` | [WRITEUP.md](Forensics/The%20Withdrawn%20Enclosure/WRITEUP.md) |
 | Cryptography / The Crooked Meridian | `sherlockdgdg{9_b3nt_l1n3s_2_f4ls3_st4mps_e64dc2e180f08f81f9fddd2cc532bdab}` | [WRITEUP.md](Cryptography/The%20Crooked%20Meridian/WRITEUP.md) |
 | Reverse Engineering / The Fourth Clock | `sherlockdgdg{4_cl0cks_1_sp00l__1cc7fb5f5684f3ffff7dd76efa178044}` | [WRITEUP.md](Reverse%20Engineering/The%20Fourth%20Clock/WRITEUP.md) |
-| Miscellaneous / The Resurfaced Case | — | [WRITEUP.md](Miscellaneous/The%20Resurfaced%20Case/WRITEUP.md) |
-| Web / The Game is A Foot ! | — | [WRITEUP.md](Web%20Exploitation/The%20Game%20is%20A%20Foot%20!/WRITEUP.md) |
-| Web / The Case of the Silent Witness | — | [WRITEUP.md](Web%20Exploitation/The%20Case%20of%20the%20Silent%20Witness/WRITEUP.md) |
+| Miscellaneous / The Resurfaced Case | `sherlockdgdg{7h3_g4m3_15_4lw4y5_4f007}` | [WRITEUP.md](Miscellaneous/The%20Resurfaced%20Case/WRITEUP.md) |
+| Web / The Game is A Foot ! | `sherlockdgdg{th3_g4m3_1s_4f00t_4t_b4k3r_str33t}` | [WRITEUP.md](Web%20Exploitation/The%20Game%20is%20A%20Foot%20!/WRITEUP.md) |
+| Web / The Case of the Silent Witness | `sherlockdgdg{s1l3nce_sp34ks_1n_m1ll1s3c0nds}` | [WRITEUP.md](Web%20Exploitation/The%20Case%20of%20the%20Silent%20Witness/WRITEUP.md) |
 | OSINT / sanity check | `sherlockd{rules_source_sanity_check}gdg` | [WRITEUP.md](OSINT/sanity%20check/WRITEUP.md) |
 | PWN / The Adventure of the Twice-Swept Ledger | (organizer replay; fixture `sherlockdgdg{bell_cal1brat10n_only}`) | [WRITEUP.md](PWN/The%20Adventure%20of%20the%20Twice-Swept%20Ledger/WRITEUP.md) |
 

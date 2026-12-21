@@ -1,3 +1,5 @@
+> **SUPERSEDED — this is a historical progress note.** The challenge is solved: see [`WRITEUP_dianokor.md`](WRITEUP_dianokor.md) for the full attack chain and the real flag `sherlockdgdg{221B}`. This file is kept only to record the dead ends and partial analysis.
+
 # The Valley of Fear — NOT SOLVED (progress writeup)
 
 - **Category:** Cryptography

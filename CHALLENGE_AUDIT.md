@@ -10,7 +10,7 @@ Audit of all 42 challenges in this archive: whether the challenge source files a
 | Computer Vision | 3 | 2 | 1 | 0 |
 | Cryptography | 5 | 5 | 1 | 0 |
 | Forensics | 6 | 6 | 0 | 0 |
-| Miscellaneous | 3 | 3 | 1 | 0 |
+| Miscellaneous | 3 | 2 | 1 | 0 |
 | Morrow Street | 2 | 2 | 0 | 0 |
 | OSINT | 6 | 2 | 1 | 0 |
 | PWN | 1 | 1 | 0 | 0 |
@@ -19,9 +19,11 @@ Audit of all 42 challenges in this archive: whether the challenge source files a
 | Web Exploitation | 8 | 0 | 8 | 0 |
 | **Total** | **42** | **27** | **12** | **0** |
 
-**Key finding:** 27 of 42 challenges are fully playable offline from the files in this repo. None of the challenges require a netcat-style interactive service — the PWN challenge explicitly states "Network: None. The archive is the complete player environment." and the IP addresses in the forensics challenges are packet-capture data, not live endpoints. The remaining 15 challenges are either pure OSINT (no source file by design) or require a live website.
+**Key finding:** 26 of 42 challenges are fully playable offline from the files in this repo. None of the challenges require a netcat-style interactive service — the PWN challenge explicitly states "Network: None. The archive is the complete player environment." and the IP addresses in the forensics challenges are packet-capture data, not live endpoints. The remaining 16 challenges are either pure OSINT (no source file by design) or require a live website.
 
-## Fully offline — source files present (28)
+Counting note: the "Files present" column sums to 27 handout-bearing challenges (the 26 fully offline ones plus The Peppercorn Permutation, which has a handout but also needs the live lamp oracle). The 42 total = 26 fully offline + 12 live-website + 4 no-source-file.
+
+## Fully offline — source files present (26)
 
 These have everything needed locally:
 
@@ -29,7 +31,7 @@ These have everything needed locally:
 - **Computer Vision:** Deduction From the Noise, The Photograph That Lies
 - **Cryptography:** A Choir of Glass, Deadletter, The Crooked Meridian, The Valley of Fear (The Peppercorn Permutation has handout files but also needs the live `lamp.gdgrvce.club` oracle — see "Require a live website")
 - **Forensics:** Crossfire, Four Way Split, Palimpsest, The Photograph at 221 B, The Withdrawn Enclosure, Ticketmaster
-- **Miscellaneous:** The Hollow Loom, The Musgrave Ritual, The Resurfaced Case (+ offline recreation)
+- **Miscellaneous:** The Hollow Loom, The Musgrave Ritual (The Resurfaced Case has no handout and needs a live site — listed below)
 - **Morrow Street:** After the Tone, Relief
 - **OSINT:** The Quiet Correspondent (`osint.zip`), The Strip of Many Colours (`movie.png`)
 - **PWN:** The Adventure of the Twice-Swept Ledger (offline binary + pinned loader/libc)
@@ -45,7 +47,7 @@ These are research puzzles with no downloadable file and no dedicated challenge 
 - **OSINT/The Doctor's Confession** — road/coordinates puzzle; flag `sherlockdgdg{xx.xxxx,yy.yyyy}`
 - **Reverse Engineering/Deleted But Not Gone** — although it has no handout, it points to a **public GitHub repo** (`jacklachan/baker-street-casebook`), which is still live; effectively an OSINT/git-history challenge (not a website to recreate)
 
-## Require a live website (10)
+## Require a live website (12)
 
 These need a running web application. Reachability at audit time (2026-12-20):
 
@@ -68,27 +70,25 @@ The `tailca47fa.ts.net` endpoints are behind a Tailscale network and return 502 
 
 ## Recreations included in this repo
 
-All 11 website-dependent challenges now have a runnable local instance under their challenge folder's `local-instance/` (or `instance/` for The Game is A Foot). See [`RECREATIONS.md`](RECREATIONS.md) for the full index with run commands and solve hints.
+All 12 website-dependent challenges now have a runnable local instance under their challenge folder's `local-instance/` (or `instance/` for The Game is A Foot, `server/` for The Case of the Silent Witness). See [`RECREATIONS.md`](RECREATIONS.md) for the full index with run commands and solve hints.
 
 - [`Miscellaneous/The Resurfaced Case/local-recreation/`](Miscellaneous/The%20Resurfaced%20Case/local-recreation/) — a complete, self-contained Flask recreation of the Scotland Yard Personnel Gateway, including all captured static assets, the evidence bundle, the signed-cookie session logic, the mass-assignment flaw, the operator terminal, and the evidence-gating flow. Verified end-to-end.
-
-Fidelity levels:
-
-- **Functional replica** — a runnable app with the intended behaviour and flag reproduced. Full copies exist for `Miscellaneous/The Resurfaced Case/local-recreation/`, `Web Exploitation/The Game is A Foot !/instance/`, `Web Exploitation/The Case of the Silent Witness/server/`, `OSINT/The Reichenbach Heist/local-instance/`, and `Computer Vision/The Visual Labyrinth/local-instance/` (real recovered flag; verified end-to-end with `solve.py`).
-- **Rebuild from description** — a runnable Flask app implementing the attack surface from the challenge text; flags are illustrative. Added to Ledger of Unsent Invoices, Napoleon of Crime, Three Desks, Vanishing Client, Tidewater, and Crooked Clock-Marks `local-instance/` folders.
-- **Static snapshot** — real HTML/CSS/JS/images captured from the still-live sites (`local-instance/snapshot/` in Visual Labyrinth, Reichenbach Heist, Ledger of Unsent Invoices, Napoleon of Crime). Run with the included `serve.py`; server-side state (sessions, per-session downloads) is not reproduced.
-
-`Reverse Engineering/Deleted But Not Gone` also now includes a vendored checkout of its public GitHub source plus `baker-street-casebook.bundle`, which preserves the full git history needed for the solve. See `SOURCE_NOTE.md` there.
 
 Replica fidelity falls into three tiers, documented per folder:
 
 | Tier | Meaning | Challenges |
 |---|---|---|
-| **Functional replica** | Server logic rebuilt from captured responses / writeups; intended solve works offline | The Resurfaced Case, The Game is A Foot, The Case of the Silent Witness, The Reichenbach Heist, The Visual Labyrinth |
-| **Rebuild from description** | Attack surface implemented from the challenge text; flags are representative, not original | Ledger of Unsent Invoices, Napoleon of Crime, Three Desks, Vanishing Client, Tidewater, Crooked Clock-Marks |
-| **Static snapshot** | Original HTML/CSS/JS/images only (kept alongside replicas) | Reichenbach, Visual Labyrinth, Ledger, Napoleon, Resurfaced Case |
+| **Functional replica** | Server logic rebuilt from captured responses / writeups; intended solve works offline against a real flag | The Resurfaced Case, The Game is A Foot, The Case of the Silent Witness, The Reichenbach Heist, The Visual Labyrinth, The Peppercorn Permutation |
+| **Rebuild from description** | Attack surface implemented from the challenge text / reference writeup; all but two now use the real recovered flag | Ledger of Unsent Invoices, Napoleon of Crime, Three Desks, Crooked Clock-Marks (real flags); Vanishing Client, Tidewater (illustrative) |
+| **Static snapshot** | Original HTML/CSS/JS/images only (kept alongside replicas) | Reichenbach, Visual Labyrinth, Ledger, Napoleon |
 
-Note: for the six "rebuild from description" challenges the original service is down and no writeup exists, so the local flags are illustrative. They let you practise the intended technique; they are not the CTF's real flags.
+`Miscellaneous/The Resurfaced Case/local-recreation/` is a complete, self-contained Flask recreation of the Scotland Yard Personnel Gateway (all captured static assets, evidence bundle, signed-cookie session logic, mass-assignment flaw, operator terminal and evidence-gating flow); verified end-to-end. The Visual Labyrinth and Peppercorn replicas are verified end-to-end with their `solve.py` scripts.
+
+Four of the six "rebuild from description" challenges (Ledger, Napoleon, Three Desks, Crooked Clock-Marks) use **real flags** recovered from the [dianokor reference writeups](https://github.com/dianokor/write-up/tree/master/2026/sherlockd_quals). Only **Case of the Vanishing Client** and **Tidewater** remain illustrative — their originals are unsolved, so their local flags let you practise the technique but are not the CTF's real submission values.
+
+Static snapshots (real HTML/CSS/JS/images from the still-live sites) live under `local-instance/snapshot/` in Visual Labyrinth, Reichenbach Heist, Ledger of Unsent Invoices and Napoleon of Crime; run them with the included `serve.py`. Server-side state (sessions, per-session downloads) is not reproduced.
+
+`Reverse Engineering/Deleted But Not Gone` also includes a vendored checkout of its public GitHub source plus `baker-street-casebook.bundle`, which preserves the full git history needed for the solve. See `SOURCE_NOTE.md` there.
 
 ## Notes
 

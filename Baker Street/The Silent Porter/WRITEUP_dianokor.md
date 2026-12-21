@@ -52,7 +52,7 @@ porter 1 ['RWRGRRGGWGGRGW']
 mine 1 ['RWRGRRGGWGGRGW']
 ```
 
-There is exactly one matching route. The windows spelling BELFRY is the setting of the next challenge [A Carol in Brass](../a-carol-in-brass/), and this route is used there as input.
+There is exactly one matching route. The windows spelling BELFRY is the setting of the next challenge [A Carol in Brass](../A%20Carol%20in%20Brass/README.md), and this route is used there as input.
 
 <br>
 
