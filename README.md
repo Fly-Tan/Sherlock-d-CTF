@@ -27,6 +27,8 @@ Additional resources:
 | Miscellaneous / The Resurfaced Case | — | [WRITEUP.md](Miscellaneous/The%20Resurfaced%20Case/WRITEUP.md) |
 | Web / The Game is A Foot ! | — | [WRITEUP.md](Web%20Exploitation/The%20Game%20is%20A%20Foot%20!/WRITEUP.md) |
 | Web / The Case of the Silent Witness | — | [WRITEUP.md](Web%20Exploitation/The%20Case%20of%20the%20Silent%20Witness/WRITEUP.md) |
+| OSINT / sanity check | `sherlockd{rules_source_sanity_check}gdg` | [WRITEUP.md](OSINT/sanity%20check/WRITEUP.md) |
+| PWN / The Adventure of the Twice-Swept Ledger | (organizer replay; fixture `sherlockdgdg{bell_cal1brat10n_only}`) | [WRITEUP.md](PWN/The%20Adventure%20of%20the%20Twice-Swept%20Ledger/WRITEUP.md) |
 
 - **Categories:** 11
 - **Challenges:** 42
