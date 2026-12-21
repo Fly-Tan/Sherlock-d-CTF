@@ -7,6 +7,16 @@ Additional resources:
 - [CHALLENGE_AUDIT.md](CHALLENGE_AUDIT.md) — which challenges have source files, which need a live website/service, and included recreations.
 - [RECREATIONS.md](RECREATIONS.md) — index of all local web-instance recreations with run commands and solve hints.
 
+## Solved writeups
+
+| Challenge | Flag | Writeup |
+|---|---|---|
+| Forensics / The Withdrawn Enclosure | `sherlockdgdg{struck_from_the_record_not_the_file}` | [WRITEUP.md](Forensics/The%20Withdrawn%20Enclosure/WRITEUP.md) |
+| Reverse Engineering / The Fourth Clock | `sherlockdgdg{4_cl0cks_1_sp00l__1cc7fb5f5684f3ffff7dd76efa178044}` | [WRITEUP.md](Reverse%20Engineering/The%20Fourth%20Clock/WRITEUP.md) |
+| Miscellaneous / The Resurfaced Case | — | [WRITEUP.md](Miscellaneous/The%20Resurfaced%20Case/WRITEUP.md) |
+| Web / The Game is A Foot ! | — | [WRITEUP.md](Web%20Exploitation/The%20Game%20is%20A%20Foot%20!/WRITEUP.md) |
+| Web / The Case of the Silent Witness | — | [WRITEUP.md](Web%20Exploitation/The%20Case%20of%20the%20Silent%20Witness/WRITEUP.md) |
+
 - **Categories:** 11
 - **Challenges:** 42
 - **Challenge files:** 36 (124.8 MB)
